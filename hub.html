@@ -261,12 +261,6 @@
   .cl-soon span { display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: var(--muted); }
   .cl-soon b { font: 700 16px var(--body); color: var(--ink); }
   .howto { margin-top: 18px; }
-  .promo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink);
-    background: var(--clay-soft); border: 1px solid var(--clay); border-radius: 14px; padding: 10px 12px; margin-bottom: 16px; }
-  .promo .ui-icon { width: 20px; height: 20px; color: var(--clay); flex: none; }
-  .promo span { flex: 1; font-size: 13.5px; line-height: 1.35; }
-  .promo b { font-weight: 600; }
-  .promo em { font: 600 10px var(--mono); font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: var(--clay); flex: none; }
   .sub.mini { display: flex; align-items: center; gap: 10px; padding: 11px 12px; margin-bottom: 7px; }
   .sub.mini .ico { width: 18px; height: 18px; color: var(--clay); flex: none; }
   .sub.mini .mini-t { flex: 1; min-width: 0; }
@@ -312,8 +306,6 @@
     <div class="profile" id="profile"></div>
     <div class="badges hidden" id="badges"></div>
 
-    <a class="promo" id="promo" href="#video"></a>
-
     <div class="sec-title">Бесплатные курсы</div>
     <div class="sub lite" id="c1"></div>
     <div class="sub lite" id="c2"></div>
@@ -323,8 +315,6 @@
     <div class="cluster" id="video">
       <div class="cl-head" id="video-head"></div>
       <div class="sub" id="c5"></div>
-      <div class="sub" id="c6"></div>
-      <div class="sub" id="c7"></div>
       <div id="video-foot"></div>
     </div>
 
@@ -348,8 +338,8 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const tg = window.Telegram.WebApp;
-tg.ready(); tg.expand();
+const tg = window.Telegram?.WebApp || {};
+tg.ready?.(); tg.expand?.();
 try {
   document.documentElement.dataset.theme = "light";  // всегда светлая тема: белый + оранжевый
   try { tg.setHeaderColor("#faf8f4"); tg.setBackgroundColor("#faf8f4"); } catch (e) {}
@@ -392,6 +382,15 @@ function brandIcon(name, cls = "") {
 /* ==================== КУРСЫ ==================== */
 const COURSES = [
   {
+    el: "c5", group: "video", tag: "01 · Снял видео", ico: "scissors", title: "Claude монтирует твоё видео", lvl: "new", lvlText: "новый · ты снял видео",
+    url: "video-montage/index.html", key: "video_montage_v1",
+    guide: { purpose: "Ты снял видео — Claude убирает паузы и оговорки, делает субтитры и вертикаль.", audience: "Видео в Claude · 1" },
+    desc: "Снял себя на телефон — Claude убирает паузы, «э-э» и дубли, делает субтитры по словам и вертикаль 9:16. <b>6 уроков</b>, финальный тест и скилл <b>/montage</b>.",
+    mods: ["Подготовка", "Монтаж"],
+    ids: ["m1l1","m1l2","m2l1","m2l2","m2l3","m2l4"], quizTotal: 8,
+  },
+
+  {
     el: "c1", ico: "claude", brand: true, title: "Claude 101", lvl: "base", lvlText: "с нуля",
     url: "index.html", key: "claude101_v2",
     guide: { purpose: "Разобраться с Claude и научиться работать с ИИ каждый день.", audience: "Если начинаешь с нуля" },
@@ -424,41 +423,7 @@ const COURSES = [
     ids: ["p1l1"], quizTotal: 8,
   },
 ];
-/* Пакет «Монтаж видео нейросетями». Пока VIDEO_LOCKED = true — курсы закрыты, на сайте только витрина,
-   и в XP/наградах они не учитываются. Страницы video-* не публикуются, пока закрыто. */
-const SHOP_API = "https://144-31-187-252.sslip.io";
-const VIDEO_BUY_URL = "https://web.tribute.tg/p/H2E";
-const VIDEO_SOON = false;   // оплата ещё не подключена: вместо «Купить» — плашка «Скоро». Включить продажи — false
-const VIDEO_PAID_KEY = "glgid_video_paid";
-let VIDEO_LOCKED = true;
-try { VIDEO_LOCKED = localStorage.getItem(VIDEO_PAID_KEY) !== "1"; } catch (e) {}
-const VIDEO_COURSES = [
-  {
-    el: "c5", group: "video", tag: "01 · Снял видео", ico: "scissors", title: "Claude монтирует твоё видео", lvl: "new", lvlText: "новый · ты снял видео",
-    url: "video-montage/index.html", key: "video_montage_v1",
-    guide: { purpose: "Ты снял видео — Claude убирает паузы и оговорки, делает субтитры и вертикаль.", audience: "Видео в Claude · 1" },
-    desc: "Снял себя на телефон — Claude убирает паузы, «э-э» и дубли, делает субтитры по словам и вертикаль 9:16. <b>6 уроков</b>, финальный тест и скилл <b>/montage</b>.",
-    mods: ["Подготовка", "Монтаж"],
-    ids: ["m1l1","m1l2","m2l1","m2l2","m2l3","m2l4"], quizTotal: 8,
-  },
-  {
-    el: "c6", group: "video", tag: "02 · Не снимал", ico: "film", title: "Видео полностью кодом", lvl: "new", lvlText: "новый · без съёмки",
-    url: "video-code/index.html", key: "video_code_v1",
-    guide: { purpose: "Камеры нет — Claude пишет сценарий, ты озвучиваешь, он рисует анимацию кодом.", audience: "Видео в Claude · 2" },
-    desc: "Без камеры: сценарий с хуком, озвучка нейросетью, анимация кодом в твоём стиле и рендер в mp4. <b>7 уроков</b>, финальный тест и скилл <b>/reel</b>.",
-    mods: ["Подготовка", "Текст и голос", "Картинка"],
-    ids: ["m1l1","m1l2","m2l1","m2l2","m2l3","m3l1","m3l2"], quizTotal: 8,
-  },
-  {
-    el: "c7", group: "video", tag: "03 · Ролик готов", ico: "volume", title: "Звук и публикация", lvl: "new", lvlText: "новый · для любого ролика",
-    url: "video-publish/index.html", key: "video_publish_v1",
-    guide: { purpose: "Ролик готов — музыка без авторских прав, громкость, 5 вариантов начала, обложка.", audience: "Видео в Claude · 3" },
-    desc: "Для любого готового ролика: музыка и эффекты без авторских прав, −14 LUFS, 5 вариантов начала, обложка и чек-лист. <b>5 уроков</b>, финальный тест и скилл <b>/publish</b>.",
-    mods: ["Звук", "Выпуск"],
-    ids: ["m1l1","m1l2","m1l3","m2l1","m2l2"], quizTotal: 8,
-  },
-];
-if (!VIDEO_LOCKED) COURSES.unshift(...VIDEO_COURSES);
+
 const TOTAL_LESSONS = COURSES.reduce((sum, c) => sum + c.ids.length, 0);
 const TOTAL_TESTS = COURSES.length;
 const HALF_LESSONS = Math.ceil(TOTAL_LESSONS / 2);
@@ -482,7 +447,7 @@ const BADGES = [
   { id: "both",    ico: "crown", name: "Все курсы", gold: true, test: s => s.lessons >= TOTAL_LESSONS && s.tests >= TOTAL_TESTS },
 ];
 const GAME_KEY = "glgid_game_v1";
-const API = "https://144-31-187-252.sslip.io";   // прогресс между устройствами (glgid-shop); старый glgid-api на Vercel удалён
+const API = "https://2-27-35-240.sslip.io";
 
 function readJSON(key) {
   try { return JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { return {}; }
@@ -587,14 +552,6 @@ function renderBadges(g) {
 }
 
 function renderSub(c, stat) {
-  if (!stat) {
-    const el = document.getElementById(c.el);
-    el.classList.add("mini");
-    el.innerHTML = `<span class="ico">${icon(c.ico)}</span>
-      <span class="mini-t"><b>${esc(c.title)}</b><small>${esc(c.tag.split("· ")[1] || "")} · ${lessonsWord(c.ids.length)}</small></span>
-      <span class="lock">${icon("lock")}</span>`;
-    return;
-  }
   const { done, passed, total } = stat;
   const started = done > 0, complete = done >= total && passed;
   const bars = Array.from({ length: total }, (_, i) => `<span class="${i < done ? "done" : ""}"></span>`).join("");
@@ -611,36 +568,11 @@ function renderSub(c, stat) {
 }
 
 function renderCluster(s) {
-  if (VIDEO_LOCKED) {
-    VIDEO_COURSES.forEach(c => renderSub(c, null));
-    const lessons = VIDEO_COURSES.reduce((n, c) => n + c.ids.length, 0);
-    document.getElementById("video-head").innerHTML = `
-      <span class="cl-eyebrow">${VIDEO_SOON ? "Скоро · 899 ₽" : "Платный пакет · 899 ₽"}</span>
-      <h2><span class="ico">${icon("film")}</span>Монтаж видео нейросетями</h2>
-      <p class="cl-lede">Claude монтирует, озвучивает и рисует видео за тебя — <b>без таймлайна и монтажёра</b>. Проведём за руку с нуля: от установки до публикации. 3 курса · ${lessons} уроков · 3 готовых скилла.</p>
-      <div class="cl-shots"><img src="video-assets/r_check.jpg" alt=""><img src="video-assets/hook_2_schetchik.jpg" alt=""><img src="video-assets/r_score.jpg" alt=""></div>
-      <div class="cl-pick">Что внутри:</div>`;
-    document.getElementById("promo").innerHTML = `${icon("film")}<span><b>Новое: монтаж видео нейросетями</b> — 3 курса, проведём за руку</span><em>${VIDEO_SOON ? "скоро" : "899 ₽ ↓"}</em>`;
-    document.getElementById("video-foot").innerHTML = `
-      ${VIDEO_SOON
-        ? `<div class="cl-soon">${icon("lock")}<span><b>Скоро в продаже</b>Доступ откроем в ближайшие дни</span></div>
-      <p class="cl-foot">Курсы готовы — подключаем оплату. Анонс будет в канале.</p>`
-        : `<button class="go cl-cta" type="button" data-buy="${VIDEO_BUY_URL}">Купить пакет · 899 ₽</button>
-      <p class="cl-foot">Оплата через Tribute. Доступ откроется автоматически, бот пришлёт сообщение.</p>`}`;
-    return;
-  }
-  document.getElementById("promo").classList.add("hidden"); const vEl = document.getElementById("video"), firstSec = document.querySelector(".sec-title"); if (vEl && firstSec) firstSec.parentNode.insertBefore(vEl, firstSec);
-  document.getElementById("video-foot").innerHTML = `<p class="cl-foot">В каждом курсе — готовый скилл для Claude Code: ставишь один раз, дальше монтаж одной командой.</p>`;
-  let done = 0, total = 0;
-  COURSES.forEach((c, i) => { if (c.group === "video") { done += s.per[i].done; total += s.per[i].total; } });
-  const bars = Array.from({ length: total }, (_, i) => `<span class="${i < done ? "done" : ""}"></span>`).join("");
   document.getElementById("video-head").innerHTML = `
-    <span class="cl-eyebrow">Новое · 3 курса</span>
+    <span class="cl-eyebrow">Бесплатный курс</span>
     <h2><span class="ico">${icon("film")}</span>Монтаж видео нейросетями</h2>
-    <p class="cl-lede">Claude монтирует, озвучивает и рисует видео за тебя — <b>без таймлайна и монтажёра</b>. Для Reels, TikTok и Shorts. Проведём за руку с нуля: от установки до публикации.</p>
-    <div class="progress" aria-hidden="true">${bars}</div>
-    <div class="progress-label">${done ? `пройдено ${done} из ${total}` : `3 курса · ${total - 3} уроков · 3 теста`}</div>
-    <div class="cl-pick">С чего начать — зависит от того, что у тебя есть:</div>`;
+    <p class="cl-lede">От записи на телефон до вертикального ролика: паузы, дубли, субтитры по словам и скилл /montage. 6 уроков и финальный тест.</p>`;
+  document.getElementById("video-foot").innerHTML = `<p class="cl-foot">Материалы открыты всем. Начни с короткого ролика и проверяй результат после каждого шага.</p>`;
 }
 
 function renderResume(s, g) {
@@ -758,22 +690,6 @@ function tick() {
 }
 
 const state = tick();
-(async function checkVideoAccess() {
-  if (!tg.initData) return;
-  try {
-    const r = await fetch(SHOP_API + "/api/video/me", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ initData: tg.initData }) });
-    const d = await r.json();
-    if (!d.ok) return;
-    const was = !VIDEO_LOCKED;
-    let saved = false;
-    try {
-      if (d.paid) localStorage.setItem(VIDEO_PAID_KEY, "1"); else localStorage.removeItem(VIDEO_PAID_KEY);
-      saved = (localStorage.getItem(VIDEO_PAID_KEY) === "1") === !!d.paid;
-    } catch (e) {}
-    if (d.paid !== was && saved) location.reload();   // без хранилища не перезагружаем — иначе цикл
-  } catch (e) {}
-})();
 if (API) {
   restoreFromServer().then(() => syncToServer(tick()));
 }
@@ -834,10 +750,6 @@ document.addEventListener("click", e => {
   const btn = e.target.closest(".go, .go-resume");
   if (!btn) return;
   try { tg.HapticFeedback?.selectionChanged?.(); } catch (err) {}
-  if (btn.dataset.buy) {
-    try { tg.openLink(btn.dataset.buy); } catch (err) { window.open(btn.dataset.buy, "_blank"); }
-    return;
-  }
   if (btn.dataset.tg) {
     try { tg.openTelegramLink(btn.dataset.tg); } catch (err) { window.open(btn.dataset.tg, "_blank"); }
     return;
