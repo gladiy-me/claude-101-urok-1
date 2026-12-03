@@ -198,6 +198,11 @@
     transition: opacity .15s, transform .12s ease; }
   .go:active { transform: scale(.98); }
   .go:focus-visible { outline: 2px solid var(--clay); outline-offset: 2px; }
+  .promo { background: var(--clay-soft); border: 1px solid var(--clay);
+    border-radius: 18px; padding: 16px 18px; margin-bottom: 16px; box-shadow: var(--shadow); }
+  .promo .pin { font: 500 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase;
+    color: var(--clay); margin-bottom: 8px; }
+  .promo h2 { font: 600 18px/1.3 var(--display); margin-bottom: 12px; }
   .go.started { background: var(--sage-soft); color: var(--sage); }
 
   /* ---------- кластер «Монтаж видео нейросетями» ---------- */
@@ -301,6 +306,12 @@
     <div class="eyebrow">Гид по нейросетям · обучение</div>
     <h1>Курсы по нейросетям</h1>
     <p class="lede" id="hello">Короткие уроки с практикой. Прогресс сохраняется сам.</p>
+
+    <div class="promo">
+      <div class="pin">📌 Закреплено</div>
+      <h2>Самые дешёвые подписки на нейросети и прохождение верификации в Claude</h2>
+      <button class="go" data-tg="https://t.me/LachugaSkamera_Bot?start=ref_829172804">Открыть</button>
+    </div>
 
     <div id="resume"></div>
     <div class="profile" id="profile"></div>
