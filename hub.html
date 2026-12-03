@@ -840,8 +840,12 @@ async function certificateFile(key, share) {
     const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
     if (!blob) throw new Error("PNG");
     const file = new File([blob], "certificate-" + key + ".png", { type: "image/png" });
-    if (share && navigator.share && navigator.canShare?.({ files: [file] })) {
-      await navigator.share({ files: [file], title: "Мой сертификат", text: "Бесплатное обучение в @glgidbot" }); return;
+    if (share && navigator.share) {
+      try {
+        if (navigator.canShare?.({ files: [file] })) {
+          await navigator.share({ files: [file], title: "Мой сертификат", text: "Бесплатное обучение в @glgidbot" }); return;
+        }
+      } catch (e) { if (e.name === "AbortError") return; }
     }
     const url = URL.createObjectURL(blob), a = document.createElement("a");
     a.href = url; a.download = file.name;
@@ -854,7 +858,9 @@ async function cabinetCopy(text) {
   try { await navigator.clipboard.writeText(text); toast("Скопировано"); }
   catch (e) {
     const area = document.createElement("textarea"); area.value = text; document.body.appendChild(area); area.select();
-    const copied = document.execCommand("copy"); area.remove();
+    let copied = false;
+    try { copied = document.execCommand("copy"); } catch (e) {}
+    area.remove();
     toast(copied ? "Скопировано" : "Выдели и скопируй текст вручную");
   }
 }
