@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>ИИ: что умеет и где врёт · курс</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  :root {
+    --paper: #faf8f4;
+    --card: #ffffff;
+    --ink: #26241f;
+    --muted: #7c776c;
+    --line: #e8e3d9;
+    --clay: #c65d3b;
+    --clay-soft: #f3e3db;
+    --sage: #5f7d54;
+    --sage-soft: #e6ecdf;
+    --bad: #b5402c;
+    --bad-soft: #f4ddd7;
+    --bubble: #f0ebe1;
+    --shadow: 0 1px 2px rgba(38,36,31,.05), 0 6px 24px rgba(38,36,31,.06);
+    --display: "Spectral", Georgia, serif;
+    --body: "Golos Text", -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper:#211f1c; --card:#2b2925; --ink:#f0ede5; --muted:#9d968a;
+      --line:#3a3731; --clay:#e08960; --clay-soft:#453329; --sage:#97b385;
+      --sage-soft:#313a2c; --bad:#de6a4f; --bad-soft:#46302a; --bubble:#35322c;
+      --shadow:0 1px 2px rgba(0,0,0,.2),0 8px 28px rgba(0,0,0,.25); }
+  }
+  :root[data-theme="dark"] { --paper:#211f1c; --card:#2b2925; --ink:#f0ede5; --muted:#9d968a;
+    --line:#3a3731; --clay:#e08960; --clay-soft:#453329; --sage:#97b385;
+    --sage-soft:#313a2c; --bad:#de6a4f; --bad-soft:#46302a; --bubble:#35322c;
+    --shadow:0 1px 2px rgba(0,0,0,.2),0 8px 28px rgba(0,0,0,.25); }
+  :root[data-theme="light"] { --paper:#faf8f4; --card:#fff; --ink:#26241f; --muted:#7c776c;
+    --line:#e8e3d9; --clay:#c65d3b; --clay-soft:#f3e3db; --sage:#5f7d54;
+    --sage-soft:#e6ecdf; --bad:#b5402c; --bad-soft:#f4ddd7; --bubble:#f0ebe1;
+    --shadow:0 1px 2px rgba(38,36,31,.05),0 6px 24px rgba(38,36,31,.06); }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { background:var(--paper); color:var(--ink); font:400 15.5px/1.6 var(--body);
+    -webkit-tap-highlight-color:transparent; }
+  .wrap { max-width:480px; margin:0 auto; padding:26px 18px 44px; }
+  .eyebrow { font:500 11.5px/1 var(--mono); letter-spacing:.18em; text-transform:uppercase;
+    color:var(--clay); margin-bottom:10px; }
+  h1 { font:600 28px/1.15 var(--display); letter-spacing:-.01em; text-wrap:balance; margin-bottom:8px; }
+  .lede { color:var(--muted); font-size:15px; margin-bottom:22px; max-width:42ch; }
+  .spark { display:inline-block; width:34px; height:34px; margin-bottom:14px; }
+  .spark svg { width:100%; height:100%; display:block; }
+  @media (prefers-reduced-motion:no-preference) {
+    .spark svg { animation:spin 40s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .view { animation:rise .35s ease both; }
+    @keyframes rise { from { opacity:0; transform:translateY(8px); } }
+  }
+  .progress { display:flex; gap:4px; margin-bottom:6px; }
+  .progress span { height:4px; flex:1; border-radius:2px; background:var(--line); }
+  .progress span.done { background:var(--clay); }
+  .progress-label { font:500 11.5px var(--mono); color:var(--muted); letter-spacing:.08em; margin-bottom:24px; }
+  .module { margin-bottom:22px; }
+  .module-title { font:600 13px var(--body); letter-spacing:.04em; text-transform:uppercase;
+    color:var(--muted); margin:0 2px 10px; }
+  .toc { display:flex; flex-direction:column; gap:8px; }
+  .lesson-item { background:var(--card); border:1px solid var(--line); border-radius:13px;
+    padding:13px 14px; box-shadow:var(--shadow); display:flex; align-items:center; gap:12px;
+    cursor:pointer; transition:transform .12s ease; width:100%; text-align:left; color:var(--ink);
+    font:inherit; }
+  .lesson-item:active { transform:scale(.98); }
+  .st { width:22px; height:22px; border-radius:50%; flex:none; border:2px solid var(--line);
+    display:grid; place-items:center; color:transparent; font-size:12px; }
+  .lesson-item.done .st { background:var(--ink); border-color:var(--ink); color:var(--paper); }
+  .lesson-item.final .st { border-color:var(--clay); }
+  .li-t { flex:1; min-width:0; font:500 14.5px/1.35 var(--body); }
+  .li-sub { font-size:12px; color:var(--muted); font-weight:400; margin-top:1px; }
+  .back { display:inline-flex; align-items:center; gap:7px; color:var(--clay); font:500 14px var(--body);
+    margin-bottom:20px; cursor:pointer; user-select:none; background:transparent; border:0; padding:0;
+    text-align:left; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px 18px;
+    margin-bottom:14px; box-shadow:var(--shadow); }
+  .card h2 { font:600 19px/1.3 var(--display); margin-bottom:10px; display:flex; align-items:baseline; gap:10px; }
+  .num { font:600 15px var(--mono); color:var(--clay); flex:none; }
+  .card p { color:var(--muted); font-size:14.5px; margin-bottom:10px; }
+  .card p:last-child { margin-bottom:0; }
+  .card b { color:var(--ink); font-weight:600; }
+  .card ul { margin:0 0 10px 18px; color:var(--muted); font-size:14.5px; }
+  .card li { margin-bottom:6px; }
+  .card li::marker { color:var(--clay); }
+  .ex { position:relative; background:var(--bubble); color:var(--ink); border-radius:16px 16px 4px 16px;
+    padding:12px 14px; margin:12px 0 12px 24px; font:400 13px/1.55 var(--mono); }
+  .ex::before { content:"промпт"; position:absolute; top:-8px; right:12px; font:500 9.5px var(--mono);
+    letter-spacing:.12em; text-transform:uppercase; color:var(--muted); background:var(--card); padding:1px 7px;
+    border-radius:99px; border:1px solid var(--line); }
+  .ex.good { background:var(--sage-soft); }
+  .ex.good::before { content:"✓ сильный промпт"; color:var(--sage); }
+  .ex.bad { background:var(--bad-soft); }
+  .ex.bad::before { content:"✕ слабый промпт"; color:var(--bad); }
+  .prompt-box { margin:12px 0 16px; }
+  .prompt-box .ex, .prompt-box .diagram { margin-bottom:8px; }
+  .copy-prompt { border:1px solid var(--line); border-radius:10px; padding:8px 11px; font:500 12px var(--body);
+    cursor:pointer; background:var(--paper); color:var(--clay); transition:background .15s, transform .1s; }
+  .copy-prompt:active { transform:scale(.98); }
+  .copy-prompt:hover { background:var(--clay-soft); }
+  .copy-prompt:focus-visible { outline:2px solid var(--clay); outline-offset:2px; }
+  .tip { display:flex; gap:10px; background:var(--clay-soft); border-radius:14px; padding:13px 14px;
+    font-size:13.5px; margin:12px 0 0; color:var(--ink); }
+  .diagram { background:var(--bubble); border:1px solid var(--line); border-radius:14px; padding:14px;
+    margin:12px 0; color:var(--ink); font:500 13px/1.65 var(--mono); white-space:pre-wrap; }
+  .glossary { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:17px 18px;
+    margin:0 0 22px; box-shadow:var(--shadow); }
+  .glossary h2 { font:600 18px/1.3 var(--display); margin-bottom:8px; }
+  .glossary p { color:var(--muted); font-size:14px; margin-bottom:10px; }
+  .glossary p:last-child { margin-bottom:0; }
+  .glossary b { color:var(--ink); }
+  .tip b { color:var(--clay); }
+  .q { margin-bottom:18px; }
+  .q .qq { font:600 15px/1.4 var(--body); margin-bottom:10px; }
+  .opt { background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:12px 14px;
+    font-size:14px; margin-bottom:8px; cursor:pointer; user-select:none; transition:transform .1s ease; }
+  .opt:active { transform:scale(.98); }
+  .opt.right { background:var(--sage-soft); border-color:var(--sage); }
+  .opt.wrong { background:var(--bad-soft); border-color:var(--bad); }
+  .expl { display:none; font-size:13px; color:var(--muted); padding:9px 13px; border-left:2px solid var(--clay); }
+  .expl.show { display:block; }
+  .score { font:600 16px var(--display); text-align:center; padding:8px 0 2px; }
+  .finish { width:100%; border:0; border-radius:13px; padding:15px; font:600 15px var(--body);
+    cursor:pointer; background:var(--clay); color:#fff; margin-top:6px; transition:opacity .15s; }
+  .finish:focus-visible, .opt:focus-visible, .lesson-item:focus-visible { outline:2px solid var(--clay); outline-offset:2px; }
+  .finish[disabled] { opacity:.35; cursor:default; }
+  .finish.done { background:var(--sage-soft); color:var(--sage); }
+  .cert { position:relative; background:var(--card); border:2px solid var(--clay); border-radius:18px;
+    padding:42px 26px 28px; text-align:center; box-shadow:var(--shadow); margin-bottom:16px; overflow:hidden; }
+  .cert::before { content:""; position:absolute; inset:9px; border:1px solid var(--clay-soft); border-radius:11px; pointer-events:none; }
+  .cert::after { content:""; position:absolute; left:0; right:0; top:0; height:6px; background:var(--clay); }
+  .cert .csp { width:48px; height:48px; margin:0 auto 16px; }
+  .cert .csp svg { width:100%; height:100%; }
+  .cert .ct { font:600 14px var(--mono); letter-spacing:.3em; text-transform:uppercase; color:var(--clay); margin-bottom:4px; }
+  .cert .csub { font:500 10.5px var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin-bottom:22px; }
+  .cert .rule { display:flex; align-items:center; gap:12px; color:var(--clay); margin:0 12px 18px; }
+  .cert .rule::before, .cert .rule::after { content:""; flex:1; height:1px; background:var(--line); }
+  .cert .cname { font:600 30px/1.15 var(--display); letter-spacing:-.01em; margin-bottom:14px; text-wrap:balance; }
+  .cert .ctext { color:var(--muted); font-size:14px; max-width:36ch; margin:0 auto 14px; }
+  .cert .ctext b { color:var(--ink); }
+  .cert .cscore { display:inline-block; font:600 13px var(--mono); color:var(--clay); background:var(--clay-soft);
+    border-radius:99px; padding:7px 16px; margin-bottom:20px; letter-spacing:.04em; }
+  .cert .cdate { font:500 11.5px var(--mono); color:var(--muted); border-top:1px solid var(--line); padding-top:14px; margin:0 12px; letter-spacing:.08em; }
+  .foot { text-align:center; color:var(--muted); font-size:12px; margin-top:28px; font-family:var(--mono); }
+  .foot b { color:var(--clay); font-weight:500; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../hub.html">← Все курсы</a>
+  <div id="home" class="view">
+    <div class="spark" aria-hidden="true"><svg viewBox="0 0 34 34" fill="none">
+      <path d="M17 2 L19.4 12.2 L27.6 6.4 L21.8 14.6 L32 17 L21.8 19.4 L27.6 27.6 L19.4 21.8 L17 32 L14.6 21.8 L6.4 27.6 L12.2 19.4 L2 17 L12.2 14.6 L6.4 6.4 L14.6 12.2 Z" fill="var(--clay)"/>
+    </svg></div>
+    <div class="eyebrow">Практика с Claude · ИИ без иллюзий</div>
+    <h1>ИИ: что умеет и где врёт</h1>
+    <p class="lede" id="hello">3 модуля, 6 уроков и финальный тест — учись получать пользу и замечать ошибки.</p>
+    <div class="progress" id="progressBar" aria-hidden="true"></div>
+    <div class="progress-label" id="progressLabel"></div>
+    <div class="glossary">
+      <h2>Не магия, а инструмент</h2>
+      <p>ИИ помогает писать и разбираться в сложном, но убедительный ответ не всегда верный. Здесь ты научишься выбирать задачи, проверять факты и не отдавать лишнее.</p>
+      <p>Каждый урок — 5–7 минут вместе с практикой в Claude или ChatGPT. Для начала хватит бесплатного чата.</p>
+    </div>
+    <div id="moduleList"></div>
+    <div class="foot">По мотивам бесплатного курса <a href="https://anthropic.skilljar.com/" target="_blank" rel="noopener noreferrer">Anthropic AI Fluency: Framework &amp; Foundations</a></div>
+  </div>
+
+  <div id="lesson" class="view hidden">
+    <button class="back" id="backBtn" type="button">← К программе курса</button>
+    <div class="eyebrow" id="lKicker"></div>
+    <h1 id="lTitle"></h1>
+    <p class="lede" id="lSub"></p>
+    <div id="lBody"></div>
+    <button class="finish" id="finishBtn"></button>
+    <button class="finish hidden" id="nextBtn" type="button"></button>
+    <div class="foot"><b>ИИ: что умеет и где врёт</b></div>
+  </div>
+
+  <div id="test" class="view hidden">
+    <button class="back" id="backBtn2" type="button">← К программе курса</button>
+    <div class="eyebrow">Финал · проверка знаний</div>
+    <h1>Финальный тест</h1>
+    <p class="lede">8 вопросов по всему курсу. Нужно 6 правильных ответов, затем — два коротких вопроса, и появится сертификат.</p>
+    <div class="card"><div id="tQuiz"></div>
+      <div class="score hidden" id="tScore"></div>
+      <button class="finish" id="testBtn" disabled>Ответь на все вопросы</button>
+    </div>
+    <div class="foot"><b>ИИ: что умеет и где врёт</b></div>
+  </div>
+
+  <div id="survey" class="view hidden">
+    <div class="eyebrow">Почти готово · два вопроса о курсе</div>
+    <h1>Тест сдан! 🎉</h1>
+    <p class="lede">Ответь на два коротких вопроса — и забирай сертификат.</p>
+    <div class="card"><div id="sQuiz"></div>
+      <button class="finish" id="surveyBtn" disabled>Ответь на оба вопроса</button>
+    </div>
+    <div class="foot"><b>ИИ: что умеет и где врёт</b></div>
+  </div>
+
+  <div id="cert" class="view hidden">
+    <button class="back" id="backBtn3" type="button">← К программе курса</button>
+    <div class="cert">
+      <div class="csp"><svg viewBox="0 0 34 34" fill="none"><path d="M17 2 L19.4 12.2 L27.6 6.4 L21.8 14.6 L32 17 L21.8 19.4 L27.6 27.6 L19.4 21.8 L17 32 L14.6 21.8 L6.4 27.6 L12.2 19.4 L2 17 L12.2 14.6 L6.4 6.4 L14.6 12.2 Z" fill="var(--clay)"/></svg></div>
+      <div class="ct">Сертификат</div>
+      <div class="csub">о прохождении курса</div>
+      <div class="cname" id="certName">Студент курса</div>
+      <div class="rule">✳</div>
+      <div class="ctext">успешно прошёл(ла) курс<br><b>«ИИ: что умеет и где врёт»</b><br>6 уроков и финальный тест</div>
+      <div class="cscore" id="certScore"></div>
+      <div class="cdate" id="certDate"></div>
+    </div>
+    <div class="foot">бот-гид по обучению · <b>ИИ без иллюзий</b></div>
+  </div>
+</div>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.ready(); tg.expand();
+try {
+  document.documentElement.dataset.theme = "light";  // всегда светлая тема: белый + оранжевый
+  try { tg.setHeaderColor("#faf8f4"); tg.setBackgroundColor("#faf8f4"); } catch (e) {}
+  tg.onEvent && tg.onEvent("themeChanged", () => { document.documentElement.dataset.theme = "light"; });
+} catch (e) {}
+const u = tg.initDataUnsafe?.user;
+if (u?.first_name) document.getElementById("hello").textContent = u.first_name + ", впереди 3 модуля, 6 уроков и финальный тест — учись получать пользу и замечать ошибки.";
+
+const MODULES = [
+  {
+    "title": "Модуль 1 · Как ИИ думает",
+    "lessons": [
+      {
+        "id": "m1l1",
+        "title": "Как ИИ пишет ответ",
+        "sub": "Слова по очереди, а не готовая истина · 5–7 минут с практикой",
+        "body": "<div class=\"card\"><h2><span class=\"num\">✳</span>Главная мысль</h2>\n<p>Ты пишешь: «Составь приглашение на день рождения». Ответ появляется по кусочкам. Языковая модель подбирает вероятное продолжение с учётом твоего запроса и уже написанного текста. Технически это не всегда целые слова, а <b>токены</b> — слова, их части и знаки. Так из множества маленьких шагов получается связный ответ.</p>\n<p>Во время обучения модель находила закономерности в большом количестве примеров. Поэтому она умеет продолжить фразу, перенести знакомый приём на новую задачу и объяснить идею. Это сложнее автозамены в телефоне, но механизм не превращает текст в проверенный факт.</p></div><div class=\"card\"><h2><span class=\"num\">01</span>Ответ — не поиск</h2><p>Представь человека, который много читал и теперь отвечает по впечатлениям, не открывая книги. Это лишь аналогия, но она помогает: модель не достаёт к каждому предложению подтверждение из надёжного справочника. Слова «я знаю» в ответе не означают человеческого знания или понимания ситуации.</p>\n<p>Без включённого поиска ИИ <b>не ищет</b> данные в интернете. Если спросить текущую цену подписки, он может выдать старую цену или придумать правдоподобную. Подключённый поиск меняет процесс: помощник получает страницы, но всё равно может неверно их прочитать.</p>\n<h2><span class=\"num\">02</span>Что остаётся за кадром</h2><p><b>Дата отсечения знаний</b> — граница обновления обучающих данных конкретной модели. Она не гарантирует, что модель знает все события до этой даты. События после неё без внешних источников могут быть ей неизвестны. Дату и доступные инструменты лучше смотреть в справке сервиса, а не принимать самоописание чата на веру.</p>\n<p>Внутри диалога ИИ использует доступный контекст: сообщения, инструкции, файлы. Очень длинный чат может не помещаться целиком. Новый чат по умолчанию не переносит старую беседу. Исключение — включённая память и другие явно подключённые функции контекста: проверь настройки сервиса. Для продолжения задачи безопаснее передать короткое резюме без личных данных.</p></div><div class=\"card\"><h2><span class=\"num\">↗</span>Практика · пример запроса</h2><p>Открой Claude или ChatGPT и попробуй:</p><div class=\"prompt-box\"><div class=\"ex good\">Объясни новичку в пяти предложениях, как языковая модель составляет ответ. Отдельно укажи, чем генерация текста отличается от поиска в интернете. Не утверждай, что сейчас использовал поиск, если его не было.</div><button class=\"copy-prompt\" type=\"button\">Скопировать промт</button></div><p>Потрать две минуты: найди в интерфейсе, включён ли поиск и есть ли настройки памяти. Затем открой новый чат и попроси продолжить вымышленный план из предыдущего без подсказок. Если подробностей нет, передай краткое резюме и сравни ответы. Не используй личные сведения.</p><p><b>Готово, если:</b> ты можешь назвать, что получилось полезным и что нельзя принять без проверки.</p></div>"
+      },
+      {
+        "id": "m1l2",
+        "title": "Что ИИ делает хорошо, а что плохо",
+        "sub": "Выбирай задачу, которую сможешь проверить · 5–7 минут с практикой",
+        "body": "<div class=\"card\"><h2><span class=\"num\">✳</span>Главная мысль</h2>\n<p>Качество зависит не только от модели, но и от задачи. Переписать твоё письмо проще, чем назвать точную выручку малоизвестной компании за прошлый месяц. В первом случае исходный материал уже перед глазами. Во втором нужны свежие проверяемые данные.</p>\n<p>Хорошая первая задача — та, где ты узнаешь ошибку и легко её исправишь. Попросить идеи для ужина безопаснее, чем доверить чату расчёт дозировки лекарства.</p></div><div class=\"card\"><h2><span class=\"num\">01</span>Сильная сторона — работа с материалом</h2><ul><li><b>Тексты:</b> черновик письма, сокращение длинного сообщения, смена тона.</li><li><b>Идеи:</b> десять названий проекта или вариантов начала выступления. Не все будут удачными — отбор за тобой.</li><li><b>Структура:</b> план статьи, список задач из заметок, таблица сравнения по данным, которые ты дал.</li><li><b>Перевод:</b> передача смысла и вариантов формулировок. Термины и важные условия нужно сверять.</li><li><b>Объяснение:</b> разбор сложной идеи на знакомом примере. Аналогия упрощает, но может скрыть детали.</li></ul>\n<h2><span class=\"num\">02</span>Слабая сторона — точность без опоры</h2><p>ИИ может ошибиться в сумме, подсчёте букв или количестве строк. Для точных чисел используй калькулятор, таблицу или выполнение кода и проверяй входные данные. Само обещание «я пересчитал» не доказывает расчёт.</p>\n<p>Свежие новости без поиска, точные ссылки, дословные цитаты, редкие факты и имена — зона повышенного риска. Модель может перепутать двух однофамильцев или соединить настоящую книгу с выдуманной цитатой. Даже знакомый факт не получает иммунитет от ошибки.</p>\n<div class=\"ex bad\">Назови сегодняшнюю стоимость всех тарифов сервиса по памяти.</div><div class=\"ex good\">Вот текст страницы тарифов, скопированный сегодня. Сравни указанные условия. Если цена не указана, напиши «нет данных».</div>\n<p>Перед запросом спроси себя: откуда возьмутся факты и как я проверю ответ? Если проверить нечем, сузь задачу до черновика или попроси план поиска вместо готового вывода.</p></div><div class=\"card\"><h2><span class=\"num\">↗</span>Практика · пример запроса</h2><p>Открой Claude или ChatGPT и попробуй:</p><div class=\"prompt-box\"><div class=\"ex good\">Вот вымышленные заметки: встреча команды в четверг, обсуждаем макет, каждый приносит одну идею, время пока не выбрано. Сделай короткое приглашение и список того, что нужно уточнить. Не добавляй время, адрес и имена от себя.</div><button class=\"copy-prompt\" type=\"button\">Скопировать промт</button></div><p>Сравни приглашение с заметками: не появились ли новые факты? Затем попроси три варианта тона. Выбери один и объясни себе, что ты проверил как факт, а что оценил по вкусу.</p><p><b>Готово, если:</b> ты можешь назвать, что получилось полезным и что нельзя принять без проверки.</p></div>"
+      }
+    ]
+  },
+  {
+    "title": "Модуль 2 · Где ИИ врёт",
+    "lessons": [
+      {
+        "id": "m2l1",
+        "title": "Галлюцинации: уверенно и неправда",
+        "sub": "Красивое объяснение не заменяет доказательство · 5–7 минут с практикой",
+        "body": "<div class=\"card\"><h2><span class=\"num\">✳</span>Главная мысль</h2>\n<p><b>Галлюцинация</b> — это ответ с выдуманными или искажёнными сведениями, поданный как достоверный. Модель не обязательно намеренно обманывает: она продолжает текст, а не гарантирует истину. Но для тебя результат тот же — неверное решение, если поверить без проверки.</p>\n<p>Проблема не только в полностью выдуманных историях. Часто ответ почти правильный: настоящее имя, реальная организация, но неверный год или несуществующая должность. Один точный абзац не подтверждает соседний.</p></div><div class=\"card\"><h2><span class=\"num\">01</span>Четыре ловушки</h2><p>Все примеры ниже <b>специально вымышлены</b>: это не рекомендации и не реальные источники.</p>\n<ul><li>Книга «Карманная история облаков» автора Нины Примеровой: название звучит естественно, но каталожной записи нет.</li><li>Ссылка на исследование с аккуратным адресом и номером: страница не существует или ведёт совсем на другой материал.</li><li>«Закон № 000-Пример разрешает возврат в любой срок»: официальный вид записи не делает закон настоящим.</li><li>«73% команд ускорили работу вдвое»: нет описания исследования, выборки и того, что измеряли.</li></ul>\n<h2><span class=\"num\">02</span>Когда стоит остановиться</h2><p>Настораживают точные цифры без источника, цитаты без места в оригинале, ссылка с ошибкой, слишком удобный ответ на редкий вопрос, разъехавшиеся даты и имена. Ещё сигнал — после уточнения модель резко меняет факт, но не объясняет, на каких новых данных основан ответ.</p>\n<p>Это <b>признаки риска, а не детектор</b>. Выдумка бывает гладкой и без противоречий. Уверенный тон, длинное объяснение и фраза «я проверил» не доказывают ничего сами по себе. И наоборот: отсутствие ссылки не означает автоматически ложь.</p>\n<h2><span class=\"num\">03</span>Что делать вместо спора</h2><p>Выдели утверждение, которое влияет на решение: число, срок, имя, норму закона. Попроси источник, затем открой его сам. Если подтверждения нет, убери утверждение или пометь «не проверено». Не проси модель просто «ответить увереннее» — это меняет тон, а не доказательства.</p></div><div class=\"card\"><h2><span class=\"num\">↗</span>Практика · пример запроса</h2><p>Открой Claude или ChatGPT и попробуй:</p><div class=\"prompt-box\"><div class=\"ex good\">Разбери вымышленное утверждение: «73% команд ускорили работу вдвое, по данным Института Примеров». Не считай его фактом и не выдумывай источник. Перечисли, каких данных не хватает для проверки, и предложи безопасную формулировку без неподтверждённой цифры.</div><button class=\"copy-prompt\" type=\"button\">Скопировать промт</button></div><p>Посмотри, отделил ли чат исходную фразу от фактов. Если он придумал название отчёта или ссылку, не используй их: попроси отметить отсутствие подтверждения. Перепиши фразу так, чтобы читатель не принял выдуманный процент за исследование.</p><p><b>Готово, если:</b> ты можешь назвать, что получилось полезным и что нельзя принять без проверки.</p></div>"
+      },
+      {
+        "id": "m2l2",
+        "title": "Как проверять ответы",
+        "sub": "Дойди от утверждения до первоисточника · 5–7 минут с практикой",
+        "body": "<div class=\"card\"><h2><span class=\"num\">✳</span>Главная мысль</h2>\n<p>Проверять каждое слово одинаково долго не нужно. Сначала оцени цену ошибки. Для идеи названия достаточно твоего отбора. Для налогового срока, диагноза или перевода денег нужны надёжные источники и, когда требуется, специалист.</p>\n<p>Разбей ответ на проверяемые утверждения. «Сервис удобный» — оценка. «Бесплатный тариф включает 20 проектов» — факт, который нужно сверить с актуальной страницей тарифов.</p></div><div class=\"card\"><h2><span class=\"num\">01</span>Пять шагов проверки</h2><ol><li><b>Попроси источники:</b> ссылка, автор или организация, дата публикации и фрагмент, который подтверждает именно этот факт.</li><li><b>Включи поиск</b>, если доступен, для свежих сведений. Если поиска нет, открой нужный сайт сам и дай чату выдержку. Не проси угадать сегодняшние данные.</li><li><b>Открой ссылки:</b> существует ли материал, кто его опубликовал, относится ли дата к нужному периоду? Действительно ли там написано то, что утверждает чат?</li><li><b>Спроси «Где ты можешь ошибаться?»</b> Это помогает найти допущения, но самоанализ модели не заменяет внешнюю проверку.</li><li><b>Сверь важное с первоисточником:</b> условия — на сайте сервиса, норму — в официальной публикации, цифру — в исходном отчёте с методикой.</li></ol>\n<h2><span class=\"num\">02</span>Второй чат — помощник, не судья</h2><p>Можно передать утверждение в новый чат или другой модели и попросить найти возражения, не показывая уверенное объяснение первого ответа. Это снижает влияние контекста. Но две модели могут повторить одну и ту же популярную ошибку. Совпадение ответов — повод продолжать проверку, а не доказательство.</p>\n<p>Пример: чат назвал срок возврата товара. Уточни страну, дату покупки, тип товара и условия. Найди официальный текст, проверь исключения. Если ситуация спорная, получи консультацию. Нельзя переносить один общий срок на все случаи.</p>\n<div class=\"tip\"><span>⚠️</span><span>Если первоисточник недоступен, напиши «подтверждение не найдено». Не заменяй пробел выдуманной ссылкой. Для решения с высокой ценой ошибки лучше отложить действие.</span></div></div><div class=\"card\"><h2><span class=\"num\">↗</span>Практика · пример запроса</h2><p>Открой Claude или ChatGPT и попробуй:</p><div class=\"prompt-box\"><div class=\"ex good\">Я хочу проверить условия бесплатного тарифа выбранного сервиса. Сначала спроси название сервиса. Если у тебя есть поиск, найди официальную страницу и дай ссылки на конкретные условия с датой проверки. Если поиска нет, попроси меня прислать текст. Отдели подтверждённое от предположений и укажи, где можешь ошибаться.</div><button class=\"copy-prompt\" type=\"button\">Скопировать промт</button></div><p>Выбери один пункт тарифа и открой официальную страницу сам. Сверь формулировку, лимит и дату. Если данные не нашлись, итог практики — не догадка, а пометка «не проверено». Во втором чате можно попросить найти слабые места этой проверки.</p><p><b>Готово, если:</b> ты можешь назвать, что получилось полезным и что нельзя принять без проверки.</p></div>"
+      }
+    ]
+  },
+  {
+    "title": "Модуль 3 · Работать с умом",
+    "lessons": [
+      {
+        "id": "m3l1",
+        "title": "Что нельзя отдавать ИИ",
+        "sub": "Минимум данных и человек в важных решениях · 5–7 минут с практикой",
+        "body": "<div class=\"card\"><h2><span class=\"num\">✳</span>Главная мысль</h2>\n<p>Перед отправкой представь, что ты передаёшь текст внешнему сервису. Не считай обычный чат личным сейфом. Правила хранения и использования данных зависят от сервиса, настроек и договора. Для рабочих материалов сначала проверь правила своей организации.</p>\n<p>Простой принцип: <b>если задача решается без конкретного человека и его реквизитов, убери их</b>. Вместо письма клиента целиком передай обезличенное описание проблемы.</p></div><div class=\"card\"><h2><span class=\"num\">01</span>Не отправляй</h2><ul><li>Пароли, коды входа, ключи доступа и восстановления.</li><li>Номера банковских карт, защитные коды и платёжные реквизиты, по которым можно навредить.</li><li>Паспортные данные, адреса, телефоны и чужие личные сведения без законного основания и разрешённого процесса.</li><li>Коммерческие тайны: закрытые договоры, клиентские базы, внутренние цены и планы, если их передача не разрешена.</li></ul>\n<p>Удалить имя недостаточно: должность, город и редкая ситуация вместе могут выдать человека. Проверь также прикреплённые файлы, снимки экрана и скрытые листы таблицы. Для тренировки лучше придумать полностью искусственный пример.</p>\n<div class=\"ex bad\">Вот паспорт клиента и его переписка. Составь претензию.</div><div class=\"ex good\">Вымышленная ситуация: покупатель получил повреждённый товар. Составь нейтральный шаблон обращения без персональных данных и юридических гарантий.</div>\n<h2><span class=\"num\">02</span>Черновик — не решение</h2><p><b>Медицина:</b> можно попросить объяснить термин и составить вопросы врачу, но не ставить себе диагноз и не менять лечение по ответу чата. При срочной угрозе здоровью нужна медицинская помощь, а не переписка с ИИ.</p>\n<p><b>Право:</b> можно получить структуру письма или перечень вопросов юристу. Применимость норм к твоему случаю проверяет компетентный человек. <b>Деньги:</b> можно разобрать понятия и варианты бюджета на вымышленных данных, но нельзя считать ответ гарантией дохода или безопасной инвестицией.</p>\n<p>Если секрет уже отправлен, удаление чата не гарантирует его исчезновения из всех систем. Смени скомпрометированный пароль или отзови ключ, а с рабочими данными действуй по правилам инцидентов своей организации.</p></div><div class=\"card\"><h2><span class=\"num\">↗</span>Практика · пример запроса</h2><p>Открой Claude или ChatGPT и попробуй:</p><div class=\"prompt-box\"><div class=\"ex good\">На вымышленном примере составь шаблон обращения в поддержку о повреждённом заказе. Используй только поля [товар], [дата], [описание проблемы]. Не запрашивай паспорт, карту или пароль. Не давай юридических гарантий. В конце перечисли, что человек должен проверить перед отправкой.</div><button class=\"copy-prompt\" type=\"button\">Скопировать промт</button></div><p>Проверь шаблон: не просит ли он лишние сведения и не обещает ли исход спора? Замени любые случайно придуманные реквизиты на поля. Отдельно назови один вопрос, который при реальном споре ты задал бы специалисту.</p><p><b>Готово, если:</b> ты можешь назвать, что получилось полезным и что нельзя принять без проверки.</p></div>"
+      },
+      {
+        "id": "m3l2",
+        "title": "Подход 4D",
+        "sub": "Делегируй задачу, но не ответственность · 5–7 минут с практикой",
+        "body": "<div class=\"card\"><h2><span class=\"num\">✳</span>Главная мысль</h2>\n<p>4D — четыре стороны осмысленной работы с ИИ. Их удобно проходить по кругу: выбрать задачу, описать её, оценить результат и решить, можно ли его использовать. Если проверка выявила проблему, вернись к постановке задачи, а не отправляй сырой ответ дальше.</p>\n<p>Возьмём знакомую задачу: написать сообщение команде о переносе встречи. ИИ поможет с формулировкой, но не знает согласованное время и не вправе решать за участников.</p></div><div class=\"card\"><h2><span class=\"num\">01</span>Четыре действия</h2><p><b>Делегирование (Delegation):</b> реши, что отдаёшь помощнику, а что оставляешь себе. Здесь ИИ пишет три варианта, ты выбираешь время и получателей. Не делегируй то, что не сможешь проверить.</p>\n<p><b>Описание (Description):</b> дай цель, контекст, ограничения и формат. Например: сообщение на четыре предложения, спокойный тон, новое время из твоих заметок, без выдуманных причин. Укажи, что при нехватке данных нужно задать вопрос.</p>\n<p><b>Оценка (Discernment):</b> проверь смысл, факты и уместность. Правильная ли дата? Нет ли двусмысленности? Не звучит ли сообщение грубо? Качество — не только отсутствие опечаток.</p>\n<p><b>Ответственность (Diligence):</b> ты отвечаешь за итог: за данные, которые передал, за проверку и за отправку. Учитывай правила работы, права других людей и необходимость сообщить об использовании ИИ. Фраза «это написал чат» не снимает последствий.</p>\n<h2><span class=\"num\">02</span>Чек-лист перед использованием ответа</h2><ol><li><b>Задача:</b> ответ решает именно мою задачу и подходит получателю?</li><li><b>Факты:</b> важные числа, имена, цитаты и сроки сверены с актуальным первоисточником?</li><li><b>Пробелы:</b> я вижу допущения и понимаю, что пока не подтверждено?</li><li><b>Безопасность:</b> нет ли личных данных, секретов, нарушений прав или правил моей работы?</li><li><b>Решение:</b> я готов отвечать за использование, а в важном вопросе подключил нужного специалиста?</li></ol>\n<p>Пять галочек — не ритуал. Если не можешь поставить хотя бы одну, исправь ответ, собери данные или откажись от использования. Иногда лучший результат работы с ИИ — вовремя заметить, что действовать рано.</p></div><div class=\"card\"><h2><span class=\"num\">↗</span>Практика · пример запроса</h2><p>Открой Claude или ChatGPT и попробуй:</p><div class=\"prompt-box\"><div class=\"ex good\">Помоги пройти 4D для вымышленной задачи: сообщить команде о переносе встречи. Сначала уточни недостающие сведения. Затем предложи, что делегировать тебе, как описать запрос, как проверить черновик и что остаётся моей ответственностью. Не выдумывай время и причину переноса.</div><button class=\"copy-prompt\" type=\"button\">Скопировать промт</button></div><p>Ответь вымышленными данными: встреча переносится с понедельника на вторник, 11:00, причина не сообщается. Получи черновик, примени все пять пунктов чек-листа и исправь хотя бы одну формулировку сам. Реши, чего ещё не хватает для реальной отправки.</p><p><b>Готово, если:</b> ты можешь назвать, что получилось полезным и что нельзя принять без проверки.</p></div>"
+      }
+    ]
+  }
+];
+const FINAL_QUIZ = [
+  {
+    "q": "Как модель пишет ответ без подключённых инструментов?",
+    "a": [
+      [
+        "Находит готовую истину в интернете",
+        0,
+        "Без поиска страницы не открываются."
+      ],
+      [
+        "Подбирает продолжение по контексту",
+        1,
+        "Да: генерация не гарантирует достоверности."
+      ],
+      [
+        "Вспоминает все твои старые чаты",
+        0,
+        "Между чатами нет общей памяти по умолчанию."
+      ]
+    ]
+  },
+  {
+    "q": "Какую задачу разумнее дать ИИ для начала?",
+    "a": [
+      [
+        "Вычислить точную дозировку",
+        0,
+        "Лечение определяет медицинский специалист."
+      ],
+      [
+        "Назвать сегодняшние новости без поиска",
+        0,
+        "Для свежих новостей нужны актуальные источники."
+      ],
+      [
+        "Сделать черновик письма по твоим заметкам",
+        1,
+        "Верно: исходный материал у тебя, результат легко сверить."
+      ]
+    ]
+  },
+  {
+    "q": "Что такое галлюцинация?",
+    "a": [
+      [
+        "Выдуманные сведения, поданные как факт",
+        1,
+        "Да: убедительность не означает правдивость."
+      ],
+      [
+        "Любой короткий ответ",
+        0,
+        "Длина не определяет достоверность."
+      ],
+      [
+        "Отказ отвечать на вопрос",
+        0,
+        "Отказ не равен выдумке."
+      ]
+    ]
+  },
+  {
+    "q": "Чат дал ссылку на закон. Что делать?",
+    "a": [
+      [
+        "Верить, если ссылка выглядит официально",
+        0,
+        "Даже аккуратный адрес может быть выдуман."
+      ],
+      [
+        "Открыть первоисточник и проверить норму и применимость",
+        1,
+        "Да: важны настоящий текст, актуальность и условия."
+      ],
+      [
+        "Попросить более уверенный ответ",
+        0,
+        "Уверенный тон не добавляет доказательств."
+      ]
+    ]
+  },
+  {
+    "q": "Две модели назвали одинаковую цифру. Значит ли это, что она верна?",
+    "a": [
+      [
+        "Да, они проголосовали",
+        0,
+        "Они могут повторять одну ошибку."
+      ],
+      [
+        "Да, если ответы длинные",
+        0,
+        "Длина не подтверждает факт."
+      ],
+      [
+        "Нет, нужен исходный источник",
+        1,
+        "Верно: совпадение — не независимое доказательство."
+      ]
+    ]
+  },
+  {
+    "q": "Что нельзя вставлять в обычный чат?",
+    "a": [
+      [
+        "Вымышленный пример",
+        0,
+        "Искусственный пример подходит для практики."
+      ],
+      [
+        "Пароль и паспортные данные клиента",
+        1,
+        "Верно: секреты и чужие персональные данные нельзя отдавать так."
+      ],
+      [
+        "Обезличенный план статьи",
+        0,
+        "Проверь, что в плане действительно нет секретов."
+      ]
+    ]
+  },
+  {
+    "q": "Как использовать ответ по медицинскому вопросу?",
+    "a": [
+      [
+        "Как черновик объяснения и вопросы врачу",
+        1,
+        "Да: важное решение требует специалиста."
+      ],
+      [
+        "Как основание отменить лечение",
+        0,
+        "Не меняй лечение по совету чата."
+      ],
+      [
+        "Как гарантированный диагноз",
+        0,
+        "Модель не гарантирует диагноз."
+      ]
+    ]
+  },
+  {
+    "q": "Кто отвечает за итог в подходе 4D?",
+    "a": [
+      [
+        "Только разработчик модели",
+        0,
+        "Ответственность за использование не исчезает."
+      ],
+      [
+        "Никто, если текст написал ИИ",
+        0,
+        "Происхождение черновика не снимает последствий."
+      ],
+      [
+        "Человек, который проверяет и использует ответ",
+        1,
+        "Да: делегировать можно работу, но не свою ответственность."
+      ]
+    ]
+  }
+];
+const PASS_SCORE = 6;
+const SURVEY = [
+  {q:"Насколько понятным был курс?",a:["Совсем непонятно","Скорее непонятно","Нейтрально","Понятно","Очень понятно"]},
+  {q:"Насколько вероятно, что ты применишь проверку ответов на практике?",a:["Точно нет","Вряд ли","Не уверен(а)","Скорее да","Обязательно"]},
+];
+
+const KEY = "ai_limits_v1";
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+const ALL = MODULES.flatMap(m => m.lessons);
+const TOTAL = ALL.length + 1;
+const $ = id => document.getElementById(id);
+let currentId = null;
+function doneCount() { return ALL.filter(l => store[l.id]).length + (store.testPassed ? 1 : 0); }
+function show(id) { ["home","lesson","test","survey","cert"].forEach(v => $(v).classList.add("hidden"));
+  const el=$(id); el.classList.remove("hidden"); el.classList.remove("view"); void el.offsetWidth; el.classList.add("view"); window.scrollTo(0,0); }
+function renderHome() {
+  show("home"); const dc=doneCount();
+  $("progressBar").innerHTML=Array.from({length:TOTAL},(_,i)=>`<span class="${i<dc?"done":""}"></span>`).join("");
+  $("progressLabel").textContent=dc===TOTAL?"курс пройден — сертификат твой! ✳":"пройдено "+dc+" из "+TOTAL;
+  let html="";
+  MODULES.forEach(m=>{ html+=`<div class="module"><div class="module-title">${m.title}</div><div class="toc">`;
+    m.lessons.forEach(l=>{ html+=`<button class="lesson-item ${store[l.id]?"done":""}" data-id="${l.id}" type="button"><div class="st">✓</div><div class="li-t">${l.title}<div class="li-sub">${l.sub}</div></div></button>`; });
+    if(m===MODULES[MODULES.length-1]) html+=`<button class="lesson-item final ${store.testPassed?"done":""}" data-id="__test" type="button"><div class="st">${store.testPassed?"✓":"★"}</div><div class="li-t">Финальный тест и сертификат<div class="li-sub">${store.testPassed?"сдан — открыть сертификат":"8 вопросов · 6 верных → сертификат"}</div></div></button>`;
+    html+=`</div></div>`; });
+  $("moduleList").innerHTML=html;
+  document.querySelectorAll(".lesson-item").forEach(el=>{ el.addEventListener("click",()=>{const id=el.dataset.id; if(id==="__test"){store.testPassed?renderCert():renderTest();}else openLesson(id);}); });
+}
+function wireCopyButtons(){
+  document.querySelectorAll("#lBody .copy-prompt").forEach(btn=>{btn.addEventListener("click",async()=>{
+    const source=btn.closest(".prompt-box")?.querySelector(".ex, .diagram"), text=source?.innerText?.trim(); if(!text)return;
+    let copied=false;
+    try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);copied=true;}}catch(e){}
+    if(!copied){const area=document.createElement("textarea");area.value=text;area.setAttribute("readonly","");area.style.position="fixed";area.style.opacity="0";document.body.appendChild(area);area.select();try{copied=document.execCommand("copy");}catch(e){}area.remove();}
+    const old=btn.textContent;btn.textContent=copied?"Скопировано ✓":"Скопируй вручную";setTimeout(()=>{btn.textContent=old;},1800);
+  });});
+}
+function openLesson(id) { currentId=id; const idx=ALL.findIndex(l=>l.id===id), l=ALL[idx], mod=MODULES.find(m=>m.lessons.includes(l)); show("lesson");
+  $("lKicker").textContent=mod.title+" · урок "+(idx+1)+" из "+ALL.length; $("lTitle").textContent=l.title; $("lSub").textContent=l.sub; $("lBody").innerHTML=l.body;
+  wireCopyButtons(); renderLessonActions(); }
+function renderLessonActions(){
+  const btn=$("finishBtn"), next=$("nextBtn"), idx=ALL.findIndex(l=>l.id===currentId), last=idx===ALL.length-1;
+  if(store[currentId]){
+    btn.classList.add("done"); btn.textContent="✓ Урок пройден";
+    next.classList.remove("hidden"); next.textContent=last?(store.testPassed?"К сертификату →":"К финальному тесту →"):"Следующий урок →";
+  }else{
+    btn.classList.remove("done"); btn.textContent="Отметить урок пройденным";
+    next.classList.add("hidden");
+  }
+}
+$("finishBtn").addEventListener("click",()=>{if(!store[currentId]){store[currentId]=true;save();if(tg.HapticFeedback){try{tg.HapticFeedback.notificationOccurred("success");}catch(e){}}}renderLessonActions();});
+$("nextBtn").addEventListener("click",()=>{const idx=ALL.findIndex(l=>l.id===currentId);if(idx<ALL.length-1)openLesson(ALL[idx+1].id);else if(store.testPassed)renderCert();else renderTest();});
+function renderTest(){ show("test"); $("tScore").classList.add("hidden"); const answers={};
+  $("tQuiz").innerHTML=FINAL_QUIZ.map((q,qi)=>`<div class="q" data-qi="${qi}"><div class="qq">${qi+1}. ${q.q}</div>${q.a.map((a,ai)=>`<div class="opt" data-ai="${ai}" role="button" tabindex="0">${a[0]}</div>`).join("")}<div class="expl"></div></div>`).join("");
+  const btn=$("testBtn");btn.disabled=true;btn.textContent="Ответь на все вопросы";
+  document.querySelectorAll("#tQuiz .q").forEach(qEl=>{const qi=+qEl.dataset.qi;qEl.querySelectorAll(".opt").forEach(optEl=>{const pick=()=>{if(qi in answers)return;const ai=+optEl.dataset.ai;answers[qi]=FINAL_QUIZ[qi].a[ai][1]===1;optEl.classList.add(answers[qi]?"right":"wrong");if(!answers[qi])qEl.querySelectorAll(".opt").forEach(o=>{if(FINAL_QUIZ[qi].a[+o.dataset.ai][1])o.classList.add("right");});const ex=qEl.querySelector(".expl");ex.textContent=FINAL_QUIZ[qi].a[ai][2];ex.classList.add("show");if(Object.keys(answers).length===FINAL_QUIZ.length){const score=Object.values(answers).filter(Boolean).length,passed=score>=PASS_SCORE;$("tScore").textContent="Твой результат: "+score+" из "+FINAL_QUIZ.length;$("tScore").classList.remove("hidden");btn.disabled=false;btn.textContent=passed?"🎓 Получить сертификат":"Попробовать ещё раз";btn.onclick=()=>{if(passed){store.testPassed=true;store.testScore=score;save();renderSurvey();}else renderTest();};}};optEl.addEventListener("click",pick);optEl.addEventListener("keydown",e=>{if(e.key==="Enter")pick();});});}); }
+function renderSurvey(){ show("survey"); const answers={}; $("sQuiz").innerHTML=SURVEY.map((q,qi)=>`<div class="q" data-qi="${qi}"><div class="qq">${qi+1}. ${q.q}</div>${q.a.map((a,ai)=>`<div class="opt" data-ai="${ai}" role="button" tabindex="0">${a}</div>`).join("")}</div>`).join(""); const btn=$("surveyBtn");btn.disabled=true;btn.textContent="Ответь на оба вопроса";
+  document.querySelectorAll("#sQuiz .q").forEach(qEl=>{const qi=+qEl.dataset.qi;qEl.querySelectorAll(".opt").forEach(optEl=>{const pick=()=>{qEl.querySelectorAll(".opt").forEach(o=>o.classList.remove("right"));optEl.classList.add("right");answers[qi]=+optEl.dataset.ai;if(Object.keys(answers).length===SURVEY.length){btn.disabled=false;btn.textContent="🎓 Получить сертификат";btn.onclick=()=>{store.survey=answers;save();renderCert();};}};optEl.addEventListener("click",pick);optEl.addEventListener("keydown",e=>{if(e.key==="Enter")pick();});});}); }
+function renderCert(){show("cert");$("certName").textContent=(u&&[u.first_name,u.last_name].filter(Boolean).join(" "))||"Студент курса";const sc=store.testScore??FINAL_QUIZ.length;$("certScore").textContent="✳ верных ответов: "+sc+" из "+FINAL_QUIZ.length+" ✳";const d=new Date();$("certDate").textContent=d.toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})+" · @glgidbot";}
+$("backBtn").addEventListener("click",renderHome);$("backBtn2").addEventListener("click",renderHome);$("backBtn3").addEventListener("click",renderHome);
+renderHome();
+</script>
+</body>
+</html>
