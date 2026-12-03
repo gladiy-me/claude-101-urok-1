@@ -299,23 +299,90 @@
   .toast.show { display: flex; }
   #profile { cursor: pointer; }
   #profile:focus-visible, .cabinet-back:focus-visible { outline: 2px solid var(--clay); outline-offset: 4px; }
-  .cabinet-back { display: inline-block; color: var(--muted); margin-bottom: 22px; text-decoration: none; font-size: 14px; }
-  .cabinet-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin: 16px 0; box-shadow: var(--shadow); }
-  .cabinet-card h2 { font: 600 23px/1.2 var(--display); margin-bottom: 16px; }
-  .cabinet-card h3 { font: 600 16px/1.35 var(--body); margin-bottom: 6px; }
-  .cabinet-card p, .cabinet-meta { color: var(--muted); font-size: 13px; }
-  .cabinet-person { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
-  .cabinet-person .p-ava { position: relative; overflow: hidden; font-weight: 600; }
-  .cabinet-person .p-ava img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .cabinet-person > div:last-child { min-width: 0; overflow-wrap: anywhere; }
-  .cabinet-row { padding: 14px 0; border-top: 1px solid var(--line); }
-  .cabinet-row:first-of-type { border-top: 0; padding-top: 0; }
-  .cabinet-course-bottom, .cabinet-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  .cabinet-course-bottom .xpbar { flex: 1; min-width: 100px; margin: 0; }
-  .cabinet-action { border: 1px solid var(--line); border-radius: 11px; padding: 10px 13px; color: var(--ink); background: var(--paper); font: 500 13px var(--body); cursor: pointer; }
-  .cabinet-action.primary { background: var(--clay); color: white; border-color: var(--clay); }
-  .cabinet-link, .promo-code { display: block; width: 100%; margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); font: 12px/1.6 var(--mono); overflow-wrap: anywhere; }
-  .certificate-preview { display: block; width: 100%; height: auto; border-radius: 10px; margin-top: 12px; }
+  #cabinet { --cab-radius: 22px; }
+  #cabinet .cabinet-back { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); margin-bottom: 22px; text-decoration: none; font: 500 12px var(--body); }
+  #cabinet > .eyebrow { font-size: 10px; }
+  #cabinet > h1 { font-size: 32px; margin-bottom: 8px; }
+  #cabinet > .lede { font-size: 13px; margin-bottom: 22px; }
+  #cabinetBody { display: grid; gap: 26px; }
+  #cabinetBody > section { min-width: 0; }
+  #cabinet .cabinet-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; font: 500 10px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 2px 12px; }
+  #cabinet .cabinet-heading > span { letter-spacing: 0; color: var(--clay); }
+  #cabinet .cabinet-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--cab-radius); padding: 18px; box-shadow: var(--shadow); }
+  #cabinet .cabinet-hero { position: relative; overflow: hidden; padding: 24px 18px 16px; background: radial-gradient(ellipse at 100% 0%, var(--clay-soft), transparent 65%), var(--card); }
+  #cabinet .cabinet-person { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 15px; }
+  #cabinet .avatar-ring { width: 96px; height: 96px; padding: 4px; border-radius: 50%; background: conic-gradient(var(--clay) var(--ring), var(--line) 0); box-shadow: 0 0 0 7px var(--card); margin: 4px 0; }
+  #cabinet .cabinet-person .p-ava { position: relative; overflow: hidden; width: 88px; height: 88px; border: 5px solid var(--card); background: var(--clay-soft); color: var(--clay); font: 600 28px var(--display); }
+  #cabinet .cabinet-person .p-ava img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #cabinet .cabinet-name { font: 600 29px/1.15 var(--display); letter-spacing: -.025em; overflow-wrap: anywhere; margin: 0 0 10px; }
+  #cabinet .rank-chip { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); background: var(--card); padding: 6px 9px; border-radius: 30px; font: 500 8px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--clay); }
+  #cabinet .rank-chip .ui-icon { width: 12px; height: 12px; }
+  #cabinet .cabinet-next { color: var(--muted); font-size: 11px; margin-top: 10px; }
+  #cabinet .cabinet-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(55px, 1fr)); gap: 6px; border-top: 1px solid var(--line); padding-top: 16px; margin-top: 22px; }
+  #cabinet .cabinet-stat { text-align: center; border-radius: 12px; padding: 10px 3px; background: var(--paper); }
+  #cabinet .cabinet-stat b { display: block; font: 600 20px/1.1 var(--display); color: var(--ink); }
+  #cabinet .cabinet-stat small { display: block; margin-top: 5px; color: var(--muted); font: 9px var(--mono); }
+  #cabinet .cabinet-course-list, #cabinet .cabinet-test-list { border-radius: var(--cab-radius); border: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow); overflow: hidden; }
+  #cabinet .cabinet-course { display: grid; grid-template-columns: 32px minmax(0, 1fr) 36px; align-items: center; column-gap: 11px; padding: 14px; border-top: 1px solid var(--line); }
+  #cabinet .cabinet-course:first-child, #cabinet .cabinet-test:first-child { border-top: 0; }
+  #cabinet .course-brand { position: relative; display: grid; place-items: center; width: 32px; height: 38px; border-radius: 10px; background: var(--paper); color: var(--clay); align-self: start; }
+  #cabinet .course-brand > .ui-icon, #cabinet .course-brand > .brand-icon { width: 20px; height: 20px; }
+  #cabinet .course-check { position: absolute; right: -4px; bottom: -3px; display: grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; color: var(--card); background: var(--sage); border: 2px solid var(--card); }
+  #cabinet .course-check .ui-icon { width: 9px; height: 9px; }
+  #cabinet .cabinet-course h3 { font: 500 12px/1.4 var(--body); margin: 0 0 7px; color: var(--ink); }
+  #cabinet .cabinet-continue { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 5px 8px; min-height: 30px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--muted); box-shadow: none; font: 500 10px var(--body); }
+  #cabinet .cabinet-continue .ui-icon { width: 12px; height: 12px; }
+  #cabinet .cabinet-continue.active { color: white; background: var(--clay); border-color: var(--clay); }
+  #cabinet .percent-ring { display: grid; place-items: center; border-radius: 50%; width: 36px; height: 36px; padding: 3px; background: conic-gradient(var(--clay) var(--ring), var(--line) 0); font: 500 8px var(--mono); color: var(--muted); }
+  #cabinet .percent-ring span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: var(--card); }
+  #cabinet .cabinet-test { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 14px; border-top: 1px solid var(--line); }
+  #cabinet .cabinet-test h3 { font: 400 11px/1.45 var(--body); color: var(--ink); margin: 0; }
+  #cabinet .score-pill { flex: none; padding: 5px 7px; border-radius: 7px; color: var(--muted); background: var(--paper); font: 500 8px/1.4 var(--mono); }
+  #cabinet .score-pill.passed { color: var(--sage); background: var(--sage-soft); }
+  #cabinet .score-pill.perfect { color: var(--gold); background: var(--gold-soft); }
+  #cabinet .certificate-carousel { display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; padding: 2px 2px 12px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  #cabinet .certificate-item { flex: 0 0 76%; min-width: 0; scroll-snap-align: start; padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: var(--shadow); }
+  #cabinet .certificate-item h3 { margin: 10px 0 5px; font: 500 11px/1.4 var(--body); min-height: 31px; }
+  #cabinet .certificate-preview { display: block; width: 100%; height: auto; border-radius: 6px; }
+  #cabinet .certificate-tap { display: block; border: 0; padding: 0; width: 100%; background: none; cursor: pointer; }
+  #cabinet .certificate-locked { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 9px; aspect-ratio: 1200 / 850; color: var(--muted); border: 1px dashed var(--line); border-radius: 6px; background: var(--paper); font: 500 8px var(--mono); }
+  #cabinet .certificate-locked .ui-icon { width: 21px; height: 21px; opacity: .6; }
+  #cabinet .certificate-note { font-size: 10px; color: var(--muted); line-height: 1.5; }
+  #cabinet .cabinet-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+  #cabinet .cabinet-action { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 38px; color: var(--ink); background: var(--card); font: 500 11px var(--body); cursor: pointer; }
+  #cabinet .cabinet-action .ui-icon { width: 14px; height: 14px; }
+  #cabinet .certificate-item .cabinet-actions { margin-top: 8px; gap: 5px; }
+  #cabinet .certificate-item .cabinet-action { font-size: 9px; padding: 7px 8px; min-height: 30px; }
+  #cabinet .cabinet-invite { color: white; border: 1px solid var(--clay); background: linear-gradient(130deg, var(--clay), color-mix(in srgb, var(--clay), #26241f 24%)); padding: 22px; position: relative; overflow: hidden; }
+  #cabinet .accent-kicker { display: flex; align-items: center; gap: 7px; font: 500 9px var(--mono); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 16px; }
+  #cabinet .accent-kicker .ui-icon { width: 16px; height: 16px; }
+  #cabinet .accent-title { font: 500 27px/1.12 var(--display); margin: 0 0 12px; letter-spacing: -.02em; }
+  #cabinet .cabinet-invite .accent-kicker, #cabinet .cabinet-invite p { color: #fff; opacity: .85; }
+  #cabinet .cabinet-invite p { font-size: 11px; }
+  #cabinet .cabinet-link { display: block; margin-top: 18px; padding: 11px; border: 1px solid #ffffff40; border-radius: 10px; background: #ffffff12; color: #fff; font: 9px/1.6 var(--mono); overflow-wrap: anywhere; }
+  #cabinet .cabinet-invite .cabinet-action { border-color: #ffffff60; background: transparent; color: white; }
+  #cabinet .cabinet-invite .cabinet-action.primary { background: #faf8f4; color: #8c3d25; border-color: #faf8f4; }
+  #cabinet #invitedCount { margin-top: 16px; font: 10px var(--mono); }
+  #cabinet .cabinet-reward { border-color: color-mix(in srgb, var(--gold), var(--line) 55%); background: radial-gradient(ellipse at top right, var(--gold-soft), transparent 80%), var(--card); padding: 22px; }
+  #cabinet .cabinet-reward .accent-kicker { color: var(--gold); }
+  #cabinet .cabinet-reward .accent-title { color: var(--ink); }
+  #cabinet .cabinet-reward p { color: var(--muted); font-size: 11px; }
+  #cabinet .reward-progress { margin-top: 20px; }
+  #cabinet .reward-progress .xpbar { height: 5px; margin-bottom: 8px; }
+  #cabinet .reward-progress .xpbar i { background: var(--gold); }
+  #cabinet .reward-progress p { font: 9px var(--mono); }
+  #cabinet .promo-code { display: block; text-align: center; margin-top: 18px; padding: 18px 8px; border: 1px dashed var(--gold); border-radius: 12px; background: var(--card); color: var(--gold); font: 500 clamp(15px, 5vw, 23px)/1.5 var(--mono); letter-spacing: .03em; overflow-wrap: anywhere; }
+  #cabinet .reward-pending { padding-top: 14px; }
+  #cabinet .cabinet-reward .cabinet-action.primary { background: var(--gold); border-color: var(--gold); color: white; }
+  #cabinet button:focus-visible, #cabinet a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  body:has(#cabinet:not(.hidden)) #toast:not(.show) { visibility: hidden; }
+  @media (prefers-reduced-motion: no-preference) {
+    #cabinetBody > section { animation: cabinet-enter .45s ease both; }
+    #cabinetBody > section:nth-child(2) { animation-delay: .04s; }
+    #cabinetBody > section:nth-child(3) { animation-delay: .08s; }
+    #cabinetBody > section:nth-child(n+4) { animation-delay: .12s; }
+    @keyframes cabinet-enter { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+  }
 </style>
 </head>
 <body>
@@ -369,7 +436,7 @@
     <a class="cabinet-back" id="cabinetBack" href="#hubView">← К курсам</a>
     <div class="eyebrow">Твоё обучение</div>
     <h1 id="cabinetTitle" tabindex="-1">Личный кабинет</h1>
-    <p class="lede">Прогресс, результаты и сертификаты — в одном месте.</p>
+    <p class="lede">Маленькие шаги. Большие возможности.</p>
     <div id="cabinetBody"></div>
   </div>
 </div>
@@ -393,6 +460,8 @@ if (FIRST) {
 }
 
 const ICONS = {
+  gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13"/><path d="M12 8H8a3 3 0 1 1 3-3l1 3Zm0 0h4a3 3 0 1 0-3-3l-1 3Z"/>',
+  check: '<path d="m5 12 4 4L19 6"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   award: '<circle cx="12" cy="8" r="6"/><path d="m8.2 13-1.2 8 5-3 5 3-1.2-8"/>',
   book: '<path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H11v16H5.5A2.5 2.5 0 0 0 3 21.5Z"/><path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H13v16h5.5a2.5 2.5 0 0 1 2.5 2.5Z"/>',
@@ -768,35 +837,38 @@ function renderCabinet() {
   const pct = nx ? Math.max(4, Math.min(100, Math.round((xp - rank.min) / (nx.min - rank.min) * 100))) : 100;
   const completed = COURSES.filter((c, i) => s.per[i].done === s.per[i].total);
   const initials = [u?.first_name, u?.last_name].filter(Boolean).map(n => Array.from(n)[0]).join("") || "Ты";
+  const active = COURSES.find(c => c.key === g.last) || COURSES.find((c, i) => s.per[i].done > 0 && s.per[i].done < s.per[i].total) || COURSES.find((c, i) => s.per[i].done < s.per[i].total) || COURSES[COURSES.length - 1];
   const courseRows = COURSES.map((c, i) => {
-    const percent = Math.round(s.per[i].done / s.per[i].total * 100);
-    return `<div class="cabinet-row"><h3>${esc(c.title)}</h3><div class="cabinet-meta">${percent}% завершено</div>
-      <div class="cabinet-course-bottom"><div class="xpbar"><i style="width:${percent}%"></i></div>
-      <button class="go sm" type="button" data-url="${esc(c.url)}">Продолжить</button></div></div>`;
+    const percent = Math.round(s.per[i].done / s.per[i].total * 100), done = percent === 100;
+    return `<div class="cabinet-course"><span class="course-brand">${c.brand ? brandIcon(c.ico) : icon(c.ico)}${done ? `<span class="course-check" title="Курс завершён">${icon("check")}</span>` : ""}</span>
+      <div><h3>${esc(c.title)}</h3><button class="go sm cabinet-continue${c === active ? " active" : ""}" type="button" data-url="${esc(c.url)}">Продолжить ${icon("arrow")}</button></div>
+      <div class="percent-ring" style="--ring:${percent}%" aria-label="${percent}% завершено"><span>${percent}%</span></div></div>`;
   }).join("");
   const testRows = COURSES.map(c => {
-    const st = readJSON(c.key), score = Number(st.testScore);
-    const result = st.testPassed ? (Number.isFinite(score) && st.testScore != null ? `сдан · ${score} из ${c.quizTotal}` : "сдан") : (st.testScore != null && Number.isFinite(score) ? `${score} из ${c.quizTotal} · не пройден` : "не пройден");
-    return `<div class="cabinet-row"><h3>${esc(c.title)}</h3><div class="cabinet-meta">${result}</div></div>`;
+    const st = readJSON(c.key), score = Number(st.testScore), hasScore = st.testScore != null && Number.isFinite(score);
+    const result = st.testPassed ? (hasScore ? `${score}/${c.quizTotal}` : "сдан") : (hasScore ? `${score}/${c.quizTotal} · не пройден` : "не пройден");
+    return `<div class="cabinet-test"><h3>${esc(c.title)}</h3><span class="score-pill${st.testPassed ? (score >= c.quizTotal ? " perfect" : " passed") : ""}">${result}</span></div>`;
   }).join("");
-  const certRows = completed.length ? completed.map(c => `<div class="cabinet-row"><h3>${esc(c.title)}</h3>
-    <canvas class="certificate-preview" data-certificate="${esc(c.key)}" role="img" aria-label="Сертификат: ${esc(c.title)}"></canvas>
-    <div class="cabinet-actions"><button class="cabinet-action primary" type="button" data-cert-share="${esc(c.key)}">Поделиться</button>
-    <button class="cabinet-action" type="button" data-cert-save="${esc(c.key)}">Скачать PNG</button></div></div>`).join("") : '<p>Заверши все уроки и финальный тест курса — здесь появится сертификат.</p>';
+  const certRows = COURSES.map(c => completed.includes(c) ? `<div class="certificate-item"><button class="certificate-tap" type="button" data-cert-share="${esc(c.key)}" aria-label="Поделиться сертификатом: ${esc(c.title)}">
+    <canvas class="certificate-preview" data-certificate="${esc(c.key)}" role="img" aria-label="Сертификат: ${esc(c.title)}"></canvas></button><h3>${esc(c.title)}</h3>
+    <div class="cabinet-actions"><button class="cabinet-action" type="button" data-cert-share="${esc(c.key)}">Поделиться</button>
+    <button class="cabinet-action" type="button" data-cert-save="${esc(c.key)}">PNG ${icon("arrow")}</button></div></div>` : `<div class="certificate-item"><div class="certificate-locked">${icon("lock")}СЕРТИФИКАТ</div><h3>${esc(c.title)}</h3><p class="certificate-note">Заверши уроки и финальный тест</p></div>`).join("");
   document.getElementById("cabinetBody").innerHTML = `
-    <section class="cabinet-card"><h2>Профиль</h2><div class="cabinet-person"><div class="p-ava"><span>${esc(initials)}</span></div>
-    <div><h3>${esc(fullName())}</h3><p>${esc(rank.name)} · ${xp} XP</p></div></div>
-    <div class="xpbar"><i style="width:${pct}%"></i></div><p>${nx ? `До уровня «${esc(nx.name)}» — ${nx.min - xp} XP` : "Высший уровень"}</p></section>
-    <section class="cabinet-card"><h2>Мои курсы</h2>${courseRows}</section>
-    <section class="cabinet-card"><h2>Тесты</h2>${testRows}</section>
-    <section class="cabinet-card"><h2>Сертификаты</h2>${certRows}</section>
-    <section class="cabinet-card"><h2>Награда</h2><p>Пройди все курсы — получи промокод в магазин подписок</p>
-    <p style="margin-top:10px">${completed.length} из ${COURSES.length} курсов пройдено</p>
-    ${rewardPromo ? `<code class="promo-code">${esc(rewardPromo)}</code><div class="cabinet-actions"><button class="cabinet-action" type="button" data-copy-promo>Скопировать код</button><button class="go sm" type="button" data-tg="${SHOP_URL}">В магазин</button></div>` : completed.length === COURSES.length ? '<p style="margin-top:10px">промокод скоро появится</p>' : ""}</section>
-    ${u?.id ? `<section class="cabinet-card" id="inviteBlock"><h2>Пригласи друга</h2><p>Поделись бесплатным обучением с другом</p>
+    <section class="cabinet-card cabinet-hero" aria-label="Профиль"><div class="cabinet-person"><div class="avatar-ring" style="--ring:${pct}%"><div class="p-ava"><span>${esc(initials)}</span></div></div>
+    <div><h2 class="cabinet-name">${esc(fullName())}</h2><span class="rank-chip">${icon(rank.ico)}${esc(rank.name)}</span>
+    <p class="cabinet-next">${nx ? `до «${esc(nx.name)}» — ${nx.min - xp} XP` : "Высший уровень · так держать"}</p></div></div>
+    <div class="cabinet-stats"><div class="cabinet-stat"><b>${xp}</b><small>XP</small></div><div class="cabinet-stat"><b>${completed.length}/${COURSES.length}</b><small>курсы</small></div>
+    <div class="cabinet-stat"><b>${s.tests}/${COURSES.length}</b><small>тесты</small></div>${u?.id ? `<div class="cabinet-stat"><b>${invited === null ? "—" : invited}</b><small>друзья</small></div>` : ""}</div></section>
+    <section><h2 class="cabinet-heading">Мои курсы <span>${completed.length} / ${COURSES.length}</span></h2><div class="cabinet-course-list">${courseRows}</div></section>
+    <section><h2 class="cabinet-heading">Тесты <span>${s.tests} сдано</span></h2><div class="cabinet-test-list">${testRows}</div></section>
+    <section><h2 class="cabinet-heading">Сертификаты <span>${completed.length} получено · листай →</span></h2><div class="certificate-carousel" tabindex="0" role="region" aria-label="Сертификаты курсов">${certRows}</div></section>
+    ${u?.id ? `<section class="cabinet-card cabinet-invite" id="inviteBlock"><h2 class="accent-kicker">${icon("messages")}Пригласи друга</h2><h3 class="accent-title">Знания лучше<br>в хорошей компании.</h3><p>Поделись бесплатным обучением с другом</p>
     <span class="cabinet-link">${esc("https://t.me/glgidbot?start=ref_" + u.id)}</span><div class="cabinet-actions">
-    <button class="cabinet-action primary" type="button" data-invite-share>Поделиться</button><button class="cabinet-action" type="button" data-copy-invite>Скопировать</button></div>
-    <p style="margin-top:12px" id="invitedCount">Приглашено: ${invited === null ? "—" : invited}</p></section>` : ""}`;
+    <button class="cabinet-action primary" type="button" data-invite-share>Поделиться ${icon("arrow")}</button><button class="cabinet-action" type="button" data-copy-invite>Копировать</button></div>
+    <p id="invitedCount">Приглашено: ${invited === null ? "—" : invited}</p></section>` : ""}
+    <section class="cabinet-card cabinet-reward"><h2 class="accent-kicker">${icon("gift")}Награда за любопытство</h2><h3 class="accent-title">Новые навыки.<br>И кое-что ещё.</h3><p>Пройди все курсы — получи промокод в магазин подписок</p>
+    <div class="reward-progress"><div class="xpbar"><i style="width:${Math.round(completed.length / COURSES.length * 100)}%"></i></div><p>${completed.length} из ${COURSES.length} курсов пройдено</p></div>
+    ${rewardPromo ? `<code class="promo-code">${esc(rewardPromo)}</code><div class="cabinet-actions"><button class="cabinet-action" type="button" data-copy-promo>Скопировать код</button><button class="go sm cabinet-action primary" type="button" data-tg="${SHOP_URL}">В магазин ${icon("arrow")}</button></div>` : completed.length === COURSES.length ? '<p class="reward-pending">промокод скоро появится</p>' : ""}</section>`;
   if (u?.photo_url && /^https:\/\//.test(u.photo_url)) {
     const img = new Image(); img.alt = ""; img.referrerPolicy = "no-referrer"; img.src = u.photo_url;
     img.onerror = () => img.remove();
