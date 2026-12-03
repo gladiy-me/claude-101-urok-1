@@ -297,11 +297,30 @@
   .toast .ui-icon { flex: none; width: 18px; height: 18px; }
   .toast.show { transform: translateX(-50%) translateY(0); }
   .toast.show { display: flex; }
+  #profile { cursor: pointer; }
+  #profile:focus-visible, .cabinet-back:focus-visible { outline: 2px solid var(--clay); outline-offset: 4px; }
+  .cabinet-back { display: inline-block; color: var(--muted); margin-bottom: 22px; text-decoration: none; font-size: 14px; }
+  .cabinet-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin: 16px 0; box-shadow: var(--shadow); }
+  .cabinet-card h2 { font: 600 23px/1.2 var(--display); margin-bottom: 16px; }
+  .cabinet-card h3 { font: 600 16px/1.35 var(--body); margin-bottom: 6px; }
+  .cabinet-card p, .cabinet-meta { color: var(--muted); font-size: 13px; }
+  .cabinet-person { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .cabinet-person .p-ava { position: relative; overflow: hidden; font-weight: 600; }
+  .cabinet-person .p-ava img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cabinet-person > div:last-child { min-width: 0; overflow-wrap: anywhere; }
+  .cabinet-row { padding: 14px 0; border-top: 1px solid var(--line); }
+  .cabinet-row:first-of-type { border-top: 0; padding-top: 0; }
+  .cabinet-course-bottom, .cabinet-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .cabinet-course-bottom .xpbar { flex: 1; min-width: 100px; margin: 0; }
+  .cabinet-action { border: 1px solid var(--line); border-radius: 11px; padding: 10px 13px; color: var(--ink); background: var(--paper); font: 500 13px var(--body); cursor: pointer; }
+  .cabinet-action.primary { background: var(--clay); color: white; border-color: var(--clay); }
+  .cabinet-link, .promo-code { display: block; width: 100%; margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); font: 12px/1.6 var(--mono); overflow-wrap: anywhere; }
+  .certificate-preview { display: block; width: 100%; height: auto; border-radius: 10px; margin-top: 12px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="view">
+  <div class="view" id="hubView">
     <div class="spark" aria-hidden="true"><img src="assets/brands/claude.svg" alt=""></div>
     <div class="eyebrow">Гид по нейросетям · обучение</div>
     <h1>Курсы по нейросетям</h1>
@@ -314,7 +333,7 @@
     </div>
 
     <div id="resume"></div>
-    <div class="profile" id="profile"></div>
+    <div class="profile" id="profile" role="button" tabindex="0" aria-label="Открыть личный кабинет"></div>
     <div class="badges hidden" id="badges"></div>
 
     <div class="sec-title">Бесплатные курсы</div>
@@ -345,6 +364,13 @@
     </details>
 
     <div class="foot"><img class="brand-icon" src="assets/brands/telegram.svg" alt=""><span>Мини-курс от <b>@glgidbot</b></span></div>
+  </div>
+  <div class="view hidden" id="cabinet" aria-labelledby="cabinetTitle">
+    <a class="cabinet-back" id="cabinetBack" href="#hubView">← К курсам</a>
+    <div class="eyebrow">Твоё обучение</div>
+    <h1 id="cabinetTitle" tabindex="-1">Личный кабинет</h1>
+    <p class="lede">Прогресс, результаты и сертификаты — в одном месте.</p>
+    <div id="cabinetBody"></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -401,7 +427,6 @@ const COURSES = [
     mods: ["Подготовка", "Монтаж"],
     ids: ["m1l1","m1l2","m2l1","m2l2","m2l3","m2l4"], quizTotal: 8,
   },
-
   {
     el: "c1", ico: "claude", brand: true, title: "Claude 101", lvl: "base", lvlText: "с нуля",
     url: "index.html", key: "claude101_v2",
@@ -704,10 +729,147 @@ function tick() {
   COURSES.forEach((c, i) => renderCourse(c, s.per[i]));
   renderCluster(s);
   renderResume(s, g);
+  if (cabinetOpen) renderCabinet();
 
   fresh.forEach(b => toast(`Награда: «${b.name}»`));
   return { s, g, xp };
 }
+
+
+let invited = null, rewardPromo = "", cabinetOpen = false;
+const SHOP_URL = "https://t.me/LachugaSkamera_Bot?start=ref_829172804";
+const fullName = () => [u?.first_name, u?.last_name].filter(Boolean).join(" ") || "Студент курса";
+function openCabinet() {
+  cabinetOpen = true;
+  renderCabinet();
+  document.getElementById("hubView").classList.add("hidden");
+  document.getElementById("cabinet").classList.remove("hidden");
+  tg.BackButton?.show?.();
+  document.getElementById("cabinetTitle").focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+function closeCabinet() {
+  cabinetOpen = false;
+  document.getElementById("cabinet").classList.add("hidden");
+  document.getElementById("hubView").classList.remove("hidden");
+  tg.BackButton?.hide?.();
+  document.getElementById("profile").focus({ preventScroll: true });
+  document.getElementById("profile").scrollIntoView({ block: "center" });
+}
+tg.BackButton?.onClick?.(closeCabinet);
+document.getElementById("cabinetBack").addEventListener("click", e => { e.preventDefault(); closeCabinet(); });
+document.getElementById("profile").addEventListener("click", e => { if (!e.target.closest("#badgesToggle")) openCabinet(); });
+document.getElementById("profile").addEventListener("keydown", e => {
+  if (e.target.id === "profile" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openCabinet(); }
+});
+
+function renderCabinet() {
+  const s = courseStats(), g = loadGame(), xp = computeXp(s, g), rank = rankOf(xp), nx = nextRank(xp);
+  const pct = nx ? Math.max(4, Math.min(100, Math.round((xp - rank.min) / (nx.min - rank.min) * 100))) : 100;
+  const completed = COURSES.filter((c, i) => s.per[i].done === s.per[i].total);
+  const initials = [u?.first_name, u?.last_name].filter(Boolean).map(n => Array.from(n)[0]).join("") || "Ты";
+  const courseRows = COURSES.map((c, i) => {
+    const percent = Math.round(s.per[i].done / s.per[i].total * 100);
+    return `<div class="cabinet-row"><h3>${esc(c.title)}</h3><div class="cabinet-meta">${percent}% завершено</div>
+      <div class="cabinet-course-bottom"><div class="xpbar"><i style="width:${percent}%"></i></div>
+      <button class="go sm" type="button" data-url="${esc(c.url)}">Продолжить</button></div></div>`;
+  }).join("");
+  const testRows = COURSES.map(c => {
+    const st = readJSON(c.key), score = Number(st.testScore);
+    const result = st.testPassed ? (Number.isFinite(score) && st.testScore != null ? `сдан · ${score} из ${c.quizTotal}` : "сдан") : (st.testScore != null && Number.isFinite(score) ? `${score} из ${c.quizTotal} · не пройден` : "не пройден");
+    return `<div class="cabinet-row"><h3>${esc(c.title)}</h3><div class="cabinet-meta">${result}</div></div>`;
+  }).join("");
+  const certRows = completed.length ? completed.map(c => `<div class="cabinet-row"><h3>${esc(c.title)}</h3>
+    <canvas class="certificate-preview" data-certificate="${esc(c.key)}" role="img" aria-label="Сертификат: ${esc(c.title)}"></canvas>
+    <div class="cabinet-actions"><button class="cabinet-action primary" type="button" data-cert-share="${esc(c.key)}">Поделиться</button>
+    <button class="cabinet-action" type="button" data-cert-save="${esc(c.key)}">Скачать PNG</button></div></div>`).join("") : '<p>Заверши все уроки и финальный тест курса — здесь появится сертификат.</p>';
+  document.getElementById("cabinetBody").innerHTML = `
+    <section class="cabinet-card"><h2>Профиль</h2><div class="cabinet-person"><div class="p-ava"><span>${esc(initials)}</span></div>
+    <div><h3>${esc(fullName())}</h3><p>${esc(rank.name)} · ${xp} XP</p></div></div>
+    <div class="xpbar"><i style="width:${pct}%"></i></div><p>${nx ? `До уровня «${esc(nx.name)}» — ${nx.min - xp} XP` : "Высший уровень"}</p></section>
+    <section class="cabinet-card"><h2>Мои курсы</h2>${courseRows}</section>
+    <section class="cabinet-card"><h2>Тесты</h2>${testRows}</section>
+    <section class="cabinet-card"><h2>Сертификаты</h2>${certRows}</section>
+    <section class="cabinet-card"><h2>Награда</h2><p>Пройди все курсы — получи промокод в магазин подписок</p>
+    <p style="margin-top:10px">${completed.length} из ${COURSES.length} курсов пройдено</p>
+    ${rewardPromo ? `<code class="promo-code">${esc(rewardPromo)}</code><div class="cabinet-actions"><button class="cabinet-action" type="button" data-copy-promo>Скопировать код</button><button class="go sm" type="button" data-tg="${SHOP_URL}">В магазин</button></div>` : completed.length === COURSES.length ? '<p style="margin-top:10px">промокод скоро появится</p>' : ""}</section>
+    ${u?.id ? `<section class="cabinet-card" id="inviteBlock"><h2>Пригласи друга</h2><p>Поделись бесплатным обучением с другом</p>
+    <span class="cabinet-link">${esc("https://t.me/glgidbot?start=ref_" + u.id)}</span><div class="cabinet-actions">
+    <button class="cabinet-action primary" type="button" data-invite-share>Поделиться</button><button class="cabinet-action" type="button" data-copy-invite>Скопировать</button></div>
+    <p style="margin-top:12px" id="invitedCount">Приглашено: ${invited === null ? "—" : invited}</p></section>` : ""}`;
+  if (u?.photo_url && /^https:\/\//.test(u.photo_url)) {
+    const img = new Image(); img.alt = ""; img.referrerPolicy = "no-referrer"; img.src = u.photo_url;
+    img.onerror = () => img.remove();
+    document.querySelector(".cabinet-person .p-ava").appendChild(img);
+  }
+  document.querySelectorAll("[data-certificate]").forEach(canvas => drawCertificate(canvas, COURSES.find(c => c.key === canvas.dataset.certificate)));
+}
+function drawCertificate(canvas, course) {
+  const g = loadGame();
+  g.certificateDates = g.certificateDates || {};
+  if (!g.certificateDates[course.key]) { g.certificateDates[course.key] = today(); saveGame(g); }
+  const issued = new Date(g.certificateDates[course.key] + "T12:00:00").toLocaleDateString("ru-RU");
+  canvas.width = 1200; canvas.height = 850;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#faf8f4"; ctx.fillRect(0, 0, 1200, 850);
+  ctx.strokeStyle = "#c65d3b"; ctx.lineWidth = 3; ctx.strokeRect(32, 32, 1136, 786);
+  ctx.fillStyle = "#c65d3b"; ctx.textAlign = "center"; ctx.font = '500 24px "Golos Text", sans-serif';
+  ctx.fillText("ГИД ПО НЕЙРОСЕТЯМ · @glgidbot", 600, 108);
+  ctx.fillStyle = "#26241f"; ctx.font = '600 72px "Spectral", Georgia, serif'; ctx.fillText("Сертификат", 600, 220);
+  ctx.font = '28px "Golos Text", sans-serif'; ctx.fillStyle = "#7c776c"; ctx.fillText("о прохождении курса", 600, 275);
+  ctx.fillStyle = "#c65d3b"; ctx.font = '600 42px "Spectral", Georgia, serif';
+  const wrap = (text, y, max, lineHeight) => {
+    const lines = []; let line = "";
+    for (const word of text.split(/\s+/)) { const next = line ? line + " " + word : word; if (line && ctx.measureText(next).width > max) { lines.push(line); line = word; } else line = next; }
+    if (line) lines.push(line);
+    lines.forEach((text, i) => ctx.fillText(text, 600, y + i * lineHeight, max));
+    return y + lines.length * lineHeight;
+  };
+  const bottom = wrap(fullName(), 380, 1000, 50);
+  ctx.fillStyle = "#26241f"; ctx.font = '600 38px "Spectral", Georgia, serif';
+  wrap("«" + course.title + "»", Math.max(505, bottom + 30), 1000, 46);
+  ctx.fillStyle = "#5f7d54"; ctx.font = '26px "Golos Text", sans-serif'; ctx.fillText("Все уроки завершены · финальный тест сдан", 600, 705);
+  ctx.fillStyle = "#7c776c"; ctx.font = '22px "Golos Text", sans-serif'; ctx.fillText("Дата выдачи: " + issued, 600, 767);
+}
+async function certificateFile(key, share) {
+  const canvas = Array.from(document.querySelectorAll("[data-certificate]")).find(el => el.dataset.certificate === key);
+  if (!canvas) return;
+  try {
+    await document.fonts.ready;
+    drawCertificate(canvas, COURSES.find(c => c.key === key));
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+    if (!blob) throw new Error("PNG");
+    const file = new File([blob], "certificate-" + key + ".png", { type: "image/png" });
+    if (share && navigator.share && navigator.canShare?.({ files: [file] })) {
+      await navigator.share({ files: [file], title: "Мой сертификат", text: "Бесплатное обучение в @glgidbot" }); return;
+    }
+    const url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = file.name;
+    if (!("download" in a)) window.open(url, "_blank");
+    else { document.body.appendChild(a); a.click(); a.remove(); }
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  } catch (e) { if (e.name !== "AbortError") toast("Не удалось сохранить. Попробуй открыть в браузере."); }
+}
+async function cabinetCopy(text) {
+  try { await navigator.clipboard.writeText(text); toast("Скопировано"); }
+  catch (e) {
+    const area = document.createElement("textarea"); area.value = text; document.body.appendChild(area); area.select();
+    const copied = document.execCommand("copy"); area.remove();
+    toast(copied ? "Скопировано" : "Выдели и скопируй текст вручную");
+  }
+}
+document.getElementById("cabinet").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const link = u?.id ? "https://t.me/glgidbot?start=ref_" + u.id : "";
+  if (b.hasAttribute("data-copy-invite") && link) cabinetCopy(link);
+  if (b.hasAttribute("data-copy-promo") && rewardPromo) cabinetCopy(rewardPromo);
+  if (b.hasAttribute("data-invite-share") && link) {
+    const url = "https://t.me/share/url?url=" + encodeURIComponent(link) + "&text=" + encodeURIComponent("Поделись бесплатным обучением с другом");
+    if (tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, "_blank", "noopener");
+  }
+  if (b.dataset.certShare) certificateFile(b.dataset.certShare, true);
+  if (b.dataset.certSave) certificateFile(b.dataset.certSave, false);
+});
 
 const state = tick();
 if (API) {
@@ -732,11 +894,15 @@ function packCourses() {
 async function restoreFromServer() {
   const g = loadGame();
   const hasLocal = COURSES.some(c => Object.keys(readJSON(c.key)).length) || Object.keys(g.badges).length;
-  if (hasLocal) return;
+  if (!tg.initData) return;
   try {
     const r = await fetch(API + "/progress?init=" + encodeURIComponent(tg.initData));
     const d = await r.json();
-    if (!d.ok || d.empty) return;
+    if (!d.ok) return;
+    invited = Number.isInteger(d.invited) && d.invited >= 0 ? d.invited : 0;
+    rewardPromo = typeof d.promo === "string" ? d.promo : "";
+    if (cabinetOpen) renderCabinet();
+    if (hasLocal || d.empty) return;
     for (const c of COURSES) {
       const p = d.progress?.[c.key];
       if (!p) continue;
@@ -761,6 +927,7 @@ function syncToServer({ s, g, xp }) {
   try {
     fetch(API + "/sync", { method: "POST", headers: { "Content-Type": "application/json" }, body })
       .then(r => r.json())
+      .then(d => { if (d.ok) return restoreFromServer(); })
       .catch(() => {});
   } catch (e) {}
 }
