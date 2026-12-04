@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Как сменить страну аккаунта Google в 2026 году · курс</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  :root {
+    --paper: #faf8f4;
+    --card: #ffffff;
+    --ink: #26241f;
+    --muted: #7c776c;
+    --line: #e8e3d9;
+    --clay: #c65d3b;
+    --clay-soft: #f3e3db;
+    --sage: #5f7d54;
+    --sage-soft: #e6ecdf;
+    --bad: #b5402c;
+    --bad-soft: #f4ddd7;
+    --bubble: #f0ebe1;
+    --shadow: 0 1px 2px rgba(38,36,31,.05), 0 6px 24px rgba(38,36,31,.06);
+    --display: "Spectral", Georgia, serif;
+    --body: "Golos Text", -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper:#211f1c; --card:#2b2925; --ink:#f0ede5; --muted:#9d968a;
+      --line:#3a3731; --clay:#e08960; --clay-soft:#453329; --sage:#97b385;
+      --sage-soft:#313a2c; --bad:#de6a4f; --bad-soft:#46302a; --bubble:#35322c;
+      --shadow:0 1px 2px rgba(0,0,0,.2),0 8px 28px rgba(0,0,0,.25); }
+  }
+  :root[data-theme="dark"] { --paper:#211f1c; --card:#2b2925; --ink:#f0ede5; --muted:#9d968a;
+    --line:#3a3731; --clay:#e08960; --clay-soft:#453329; --sage:#97b385;
+    --sage-soft:#313a2c; --bad:#de6a4f; --bad-soft:#46302a; --bubble:#35322c;
+    --shadow:0 1px 2px rgba(0,0,0,.2),0 8px 28px rgba(0,0,0,.25); }
+  :root[data-theme="light"] { --paper:#faf8f4; --card:#fff; --ink:#26241f; --muted:#7c776c;
+    --line:#e8e3d9; --clay:#c65d3b; --clay-soft:#f3e3db; --sage:#5f7d54;
+    --sage-soft:#e6ecdf; --bad:#b5402c; --bad-soft:#f4ddd7; --bubble:#f0ebe1;
+    --shadow:0 1px 2px rgba(38,36,31,.05),0 6px 24px rgba(38,36,31,.06); }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { background:var(--paper); color:var(--ink); font:400 15.5px/1.6 var(--body);
+    -webkit-tap-highlight-color:transparent; }
+  .wrap { max-width:480px; margin:0 auto; padding:26px 18px 44px; }
+  .eyebrow { font:500 11.5px/1 var(--mono); letter-spacing:.18em; text-transform:uppercase;
+    color:var(--clay); margin-bottom:10px; }
+  h1 { font:600 28px/1.15 var(--display); letter-spacing:-.01em; text-wrap:balance; margin-bottom:8px; }
+  .lede { color:var(--muted); font-size:15px; margin-bottom:22px; max-width:42ch; }
+  .spark { display:inline-block; width:34px; height:34px; margin-bottom:14px; }
+  .spark svg { width:100%; height:100%; display:block; }
+  @media (prefers-reduced-motion:no-preference) {
+    .spark svg { animation:spin 40s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .view { animation:rise .35s ease both; }
+    @keyframes rise { from { opacity:0; transform:translateY(8px); } }
+  }
+  .progress { display:flex; gap:4px; margin-bottom:6px; }
+  .progress span { height:4px; flex:1; border-radius:2px; background:var(--line); }
+  .progress span.done { background:var(--clay); }
+  .progress-label { font:500 11.5px var(--mono); color:var(--muted); letter-spacing:.08em; margin-bottom:24px; }
+  .module { margin-bottom:22px; }
+  .module-title { font:600 13px var(--body); letter-spacing:.04em; text-transform:uppercase;
+    color:var(--muted); margin:0 2px 10px; }
+  .toc { display:flex; flex-direction:column; gap:8px; }
+  .lesson-item { background:var(--card); border:1px solid var(--line); border-radius:13px;
+    padding:13px 14px; box-shadow:var(--shadow); display:flex; align-items:center; gap:12px;
+    cursor:pointer; transition:transform .12s ease; width:100%; text-align:left; color:var(--ink);
+    font:inherit; }
+  .lesson-item:active { transform:scale(.98); }
+  .st { width:22px; height:22px; border-radius:50%; flex:none; border:2px solid var(--line);
+    display:grid; place-items:center; color:transparent; font-size:12px; }
+  .lesson-item.done .st { background:var(--ink); border-color:var(--ink); color:var(--paper); }
+  .lesson-item.final .st { border-color:var(--clay); }
+  .li-t { flex:1; min-width:0; font:500 14.5px/1.35 var(--body); }
+  .li-sub { font-size:12px; color:var(--muted); font-weight:400; margin-top:1px; }
+  .back { display:inline-flex; align-items:center; gap:7px; color:var(--clay); font:500 14px var(--body);
+    margin-bottom:20px; cursor:pointer; user-select:none; background:transparent; border:0; padding:0;
+    text-align:left; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px 18px;
+    margin-bottom:14px; box-shadow:var(--shadow); }
+  .card h2 { font:600 19px/1.3 var(--display); margin-bottom:10px; display:flex; align-items:baseline; gap:10px; }
+  .num { font:600 15px var(--mono); color:var(--clay); flex:none; }
+  .card p { color:var(--muted); font-size:14.5px; margin-bottom:10px; }
+  .card p:last-child { margin-bottom:0; }
+  .card b { color:var(--ink); font-weight:600; }
+  .card ul { margin:0 0 10px 18px; color:var(--muted); font-size:14.5px; }
+  .card li { margin-bottom:6px; }
+  .card li::marker { color:var(--clay); }
+  .card ol { margin:0 0 10px 18px; color:var(--muted); font-size:14.5px; }
+  .card h3 { font:600 16px/1.35 var(--display); margin:14px 0 6px; }
+  .card a { color:var(--clay); text-underline-offset:2px; overflow-wrap:anywhere; }
+  .example { border-left:2px solid var(--clay); padding:8px 12px; margin-bottom:12px; background:var(--paper); }
+  .q { margin-bottom:18px; }
+  .q .qq { font:600 15px/1.4 var(--body); margin-bottom:10px; }
+  .opt { background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:12px 14px;
+    font-size:14px; margin-bottom:8px; cursor:pointer; user-select:none; transition:transform .1s ease; }
+  .opt:active { transform:scale(.98); }
+  .opt.right { background:var(--sage-soft); border-color:var(--sage); }
+  .opt.wrong { background:var(--bad-soft); border-color:var(--bad); }
+  .expl { display:none; font-size:13px; color:var(--muted); padding:9px 13px; border-left:2px solid var(--clay); }
+  .expl.show { display:block; }
+  .score { font:600 16px var(--display); text-align:center; padding:8px 0 2px; }
+  .finish { width:100%; border:0; border-radius:13px; padding:15px; font:600 15px var(--body);
+    cursor:pointer; background:var(--clay); color:#fff; margin-top:6px; transition:opacity .15s; }
+  .finish:focus-visible, .opt:focus-visible, .lesson-item:focus-visible { outline:2px solid var(--clay); outline-offset:2px; }
+  .finish[disabled] { opacity:.35; cursor:default; }
+  .finish.done { background:var(--sage-soft); color:var(--sage); }
+  .cert { position:relative; background:var(--card); border:2px solid var(--clay); border-radius:18px;
+    padding:42px 26px 28px; text-align:center; box-shadow:var(--shadow); margin-bottom:16px; overflow:hidden; }
+  .cert::before { content:""; position:absolute; inset:9px; border:1px solid var(--clay-soft); border-radius:11px; pointer-events:none; }
+  .cert::after { content:""; position:absolute; left:0; right:0; top:0; height:6px; background:var(--clay); }
+  .cert .csp { width:48px; height:48px; margin:0 auto 16px; }
+  .cert .csp svg { width:100%; height:100%; }
+  .cert .ct { font:600 14px var(--mono); letter-spacing:.3em; text-transform:uppercase; color:var(--clay); margin-bottom:4px; }
+  .cert .csub { font:500 10.5px var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin-bottom:22px; }
+  .cert .rule { display:flex; align-items:center; gap:12px; color:var(--clay); margin:0 12px 18px; }
+  .cert .rule::before, .cert .rule::after { content:""; flex:1; height:1px; background:var(--line); }
+  .cert .cname { font:600 30px/1.15 var(--display); letter-spacing:-.01em; margin-bottom:14px; text-wrap:balance; }
+  .cert .ctext { color:var(--muted); font-size:14px; max-width:36ch; margin:0 auto 14px; }
+  .cert .ctext b { color:var(--ink); }
+  .cert .cscore { display:inline-block; font:600 13px var(--mono); color:var(--clay); background:var(--clay-soft);
+    border-radius:99px; padding:7px 16px; margin-bottom:20px; letter-spacing:.04em; }
+  .cert .cdate { font:500 11.5px var(--mono); color:var(--muted); border-top:1px solid var(--line); padding-top:14px; margin:0 12px; letter-spacing:.08em; }
+  .foot { text-align:center; color:var(--muted); font-size:12px; margin-top:28px; font-family:var(--mono); }
+  .foot b { color:var(--clay); font-weight:500; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../hub.html">← Все курсы</a>
+  <div id="home" class="view">
+    <div class="spark" aria-hidden="true"><svg viewBox="0 0 34 34" fill="none">
+      <path d="M17 2 L19.4 12.2 L27.6 6.4 L21.8 14.6 L32 17 L21.8 19.4 L27.6 27.6 L19.4 21.8 L17 32 L14.6 21.8 L6.4 27.6 L12.2 19.4 L2 17 L12.2 14.6 L6.4 6.4 L14.6 12.2 Z" fill="var(--clay)"/>
+    </svg></div>
+    <div class="eyebrow">Google · доступ и настройки</div>
+    <h1>Как сменить страну аккаунта Google в 2026 году</h1>
+    <p class="lede">Полный разбор для доступа к Gemini, Antigravity и Nano Banana из России: смена региона аккаунта, платёжный профиль и чистый IP.</p>
+    <div class="progress" id="progressBar" aria-hidden="true"></div>
+    <div class="progress-label" id="progressLabel"></div>
+    <div id="moduleList"></div>
+  </div>
+
+  <div id="lesson" class="view hidden">
+    <button class="back" id="backBtn" type="button">← К программе курса</button>
+    <div class="eyebrow" id="lKicker"></div>
+    <h1 id="lTitle"></h1>
+    <p class="lede" id="lSub"></p>
+    <div id="lBody"></div>
+    <button class="finish" id="finishBtn"></button>
+    <button class="finish hidden" id="nextBtn" type="button"></button>
+    <div class="foot"><b>Как сменить страну аккаунта Google в 2026 году</b></div>
+  </div>
+
+  <div id="test" class="view hidden">
+    <button class="back" id="backBtn2" type="button">← К программе курса</button>
+    <div class="eyebrow">Финал · проверка знаний</div>
+    <h1>Финальный тест</h1>
+    <p class="lede">8 вопросов по всему курсу. Нужно 6 правильных ответов, затем — два коротких вопроса, и появится сертификат.</p>
+    <div class="card"><div id="tQuiz"></div>
+      <div class="score hidden" id="tScore"></div>
+      <button class="finish" id="testBtn" disabled>Ответь на все вопросы</button>
+    </div>
+    <div class="foot"><b>Как сменить страну аккаунта Google в 2026 году</b></div>
+  </div>
+
+  <div id="survey" class="view hidden">
+    <div class="eyebrow">Почти готово · два вопроса о курсе</div>
+    <h1>Тест сдан! 🎉</h1>
+    <p class="lede">Ответь на два коротких вопроса — и забирай сертификат.</p>
+    <div class="card"><div id="sQuiz"></div>
+      <button class="finish" id="surveyBtn" disabled>Ответь на оба вопроса</button>
+    </div>
+    <div class="foot"><b>Как сменить страну аккаунта Google в 2026 году</b></div>
+  </div>
+
+  <div id="cert" class="view hidden">
+    <button class="back" id="backBtn3" type="button">← К программе курса</button>
+    <div class="cert">
+      <div class="csp"><svg viewBox="0 0 34 34" fill="none"><path d="M17 2 L19.4 12.2 L27.6 6.4 L21.8 14.6 L32 17 L21.8 19.4 L27.6 27.6 L19.4 21.8 L17 32 L14.6 21.8 L6.4 27.6 L12.2 19.4 L2 17 L12.2 14.6 L6.4 6.4 L14.6 12.2 Z" fill="var(--clay)"/></svg></div>
+      <div class="ct">Сертификат</div>
+      <div class="csub">о прохождении курса</div>
+      <div class="cname" id="certName">Студент курса</div>
+      <div class="rule">✳</div>
+      <div class="ctext">успешно прошёл(ла) курс<br><b>«Как сменить страну аккаунта Google в 2026 году»</b><br>6 уроков и финальный тест</div>
+      <div class="cscore" id="certScore"></div>
+      <div class="cdate" id="certDate"></div>
+    </div>
+    <div class="foot">бот-гид по обучению · <b>Google · смена страны</b></div>
+  </div>
+</div>
+
+<script>
+const tg = window.Telegram?.WebApp || {};
+tg.ready?.(); tg.expand?.();
+try {
+  document.documentElement.dataset.theme = "light";  // всегда светлая тема: белый + оранжевый
+  try { tg.setHeaderColor("#faf8f4"); tg.setBackgroundColor("#faf8f4"); } catch (e) {}
+  tg.onEvent && tg.onEvent("themeChanged", () => { document.documentElement.dataset.theme = "light"; });
+} catch (e) {}
+const u = tg.initDataUnsafe?.user;
+
+const VPN = { name: "LeadVPN", url: "https://t.me/leadvpnbot?start=pref_ijquo89" };
+const VPN_NAME = VPN.name ? `VPN «${escapeHTML(VPN.name)}»` : "VPN";
+const VPN_CTA = VPN.url ? `<p><a href="${escapeHTML(VPN.url)}" target="_blank" rel="noopener noreferrer">Открыть ${VPN_NAME} →</a></p>` : "";
+
+function escapeHTML(value) {
+  return value.replace(/[&<">]/g, char => ({ "&": "&amp;", "<": "&lt;", '"': "&quot;", ">": "&gt;" }[char]));
+}
+
+const MODULES = [
+  { title: "Подготовка", lessons: [
+    { id: "m1l1", title: "Проверьте текущую страну аккаунта", sub: "Где указан регион и что сделать до начала", body: `
+<section class="card">
+<h2>Из чего складывается регион Google</h2>
+<p>Google решает, открывать ли доступ к Antigravity, Nano Banana, Gemini и другим AI-сервисам, по стране привязки аккаунта. Если аккаунт числится за неподходящей страной, сервис откажет даже при чистом IP нужного региона.</p>
+<p>Единой кнопки «Сменить страну» нет. Регион аккаунта складывается из пяти слоёв:</p>
+<ul>
+  <li>Юридическая привязка (страна в Условиях использования Google, главный ориентир для AI-сервисов).</li>
+  <li>Платёжный профиль Google Pay / Payments.</li>
+  <li>Страна в Google Play (для Android и покупок в магазине).</li>
+  <li>Личные данные (адрес, телефон) и семейная группа.</li>
+  <li>IP-адрес (страна, тип, репутация) и настройки устройства.</li>
+</ul>
+<p>Чтобы смену региона не отклонили, обновляйте слои по порядку.</p>
+</section>
+
+<section class="card">
+<h2>Шаг 0. Проверьте текущую страну аккаунта</h2>
+<ol>
+  <li>Войдите в нужный аккаунт и откройте <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Условия использования Google</a>. Без входа эта страница показывает страну текущего подключения, а не аккаунта.</li>
+  <li>Вверху найдите строку «Версия для страны» (Country version).</li>
+  <li>Если там указана не та страна, региональные сервисы Google ориентируются именно на неё.</li>
+</ol>
+</section>
+
+<section class="card">
+<h2>Подготовка: что сделать до начала</h2>
+<ul>
+  <li>Семейная группа. Выйдите из неё или распустите, если вы администратор, в <a href="https://myaccount.google.com/family/details" target="_blank" rel="noopener noreferrer">настройках семьи Google</a>, иначе страну профиля и Google Play сменить нельзя.</li>
+  <li>2FA и устройства. Включите двухфакторную аутентификацию и выйдите из аккаунта на всех устройствах, особенно на тех, что раньше заходили из старой страны.</li>
+  <li>Платёжные данные. Уберите все карты и способы оплаты, выпущенные в России.</li>
+  <li>Подписки. Отмените активные подписки (Google One, YouTube Premium и др.) на старом платёжном профиле и дождитесь конца оплаченного периода. Потом их можно оформить на новый профиль.</li>
+  <li>Баланс Google Play. Потратьте остаток заранее: он привязан к валюте старой страны и после смены региона «заморозится».</li>
+  <li>Сеть. Делайте всё с одного постоянного IP новой страны: домашний Wi-Fi, местная мобильная связь или выделенный IP в ${VPN_NAME}. Не прыгайте между странами и не используйте общий VPN: Google проверяет и страну IP, и его репутацию. Перед заявкой проверьте адрес в базах фрода и бесплатным чекером.</li>
+</ul>
+</section>
+` },
+    { id: "m1l2", title: "Выберите постоянное подключение", sub: "Репутация адреса, страна и выделенный IP", body: `
+<section class="card">
+<h2>Почему одного региона в аккаунте мало</h2>
+<p>При каждом запросе Gemini, Antigravity и другие сервисы Google оценивают само подключение:</p>
+<ul>
+  <li>Страна IP должна совпадать со страной аккаунта.</li>
+  <li>Тип адреса: серверные (datacenter) и общие VPN-адреса вызывают больше подозрений, чем резидентские (residential) или мобильные.</li>
+  <li>Репутация: если на общем IP сидят десятки или сотни людей и кто-то нарушил правила, адрес попадает в чёрные списки и тянет за собой остальных.</li>
+  <li>Стабильность: частая смена стран и адресов выглядит как подозрительная активность.</li>
+</ul>
+<p>Поэтому даже после смены страны в аккаунте сервис может отказать из-за общего или «грязного» VPN-адреса.</p>
+</section>
+
+<section class="card">
+<h2>Выделенный IP в ${VPN_NAME}</h2>
+<p>Решить проблему с репутацией подключения можно через выделенный IP. Он закрепляется только за вашим VPN-профилем и не делится с другими. Если VPN-провайдер предлагает резидентские (residential) адреса, а не серверные из дата-центров, антифрод Google и нейросетей может относиться к ним спокойнее.</p>
+<p>Для Gemini, Google Antigravity и других нейросетей можно выбрать адрес в США, если регион аккаунта — США. Доступные регионы выделенных IP уточняйте в поддержке ${VPN_NAME}.</p>
+<p>Что это даёт:</p>
+<ul>
+  <li>адресом пользуетесь только вы, его репутация зависит лишь от ваших действий;</li>
+  <li>если VPN поддерживает раздельную маршрутизацию, Google и нейросети (Gemini, Antigravity, Claude, ChatGPT) могут идти через выделенный IP, а остальные сайты — через обычный VPN;</li>
+  <li>при такой настройке не нужно настраивать прокси вручную и переключать профили;</li>
+  <li>со всех устройств, подключённых к одному выделенному IP, нейросети видят один и тот же публичный адрес.</li>
+</ul>
+<p>Страна выделенного IP должна совпадать со страной аккаунта.</p>
+<p>Тот же адрес стоит использовать и для Claude ещё с этапа регистрации, чтобы аккаунт не заблокировали из-за общего IP. Подробнее о настройке Claude, Apple ID и оплаты читайте в гайде «Как пользоваться Claude в России в 2026 году».</p>
+<p>Перед сменой региона проверьте чистоту подключения бесплатным чекером. Например, Clean Claude показывает репутацию IP, тип адреса, DNS и WebRTC.</p>
+${VPN_CTA}
+</section>
+` },
+  ] },
+  { title: "Профиль и Google Play", lessons: [
+    { id: "m2l1", title: "Создайте новый платёжный профиль", sub: "Как создать профиль новой страны и закрыть старый", body: `
+<section class="card">
+<h2>Шаг 1. Создайте новый платёжный профиль и закройте старый</h2>
+<p>Поменять страну в существующем платёжном профиле нельзя из-за налоговых правил Google, поэтому нужно создать новый и закрыть старый.</p>
+<h3>1.1. Создаём новый профиль</h3>
+<ol>
+  <li>Откройте <a href="https://payments.google.com/" target="_blank" rel="noopener noreferrer">Google Payments</a> → Настройки (Settings).</li>
+  <li>В блоке «Страна/регион» (Country/Region) нажмите на иконку редактирования.</li>
+  <li>Выберите «Создать новый профиль» (Create new profile) → Продолжить.</li>
+  <li>Укажите новую страну (например, США), введите локальный адрес (улица, город, штат, индекс) и сохраните.</li>
+  <li>Переключитесь на новый профиль в списке профилей, откройте «Способы оплаты» (Payment methods) и привяжите карту или банковский счёт новой страны.</li>
+</ol>
+<p>Если под рукой нет карты зарубежного банка, для привязки в Google Payments и оплаты подписок на нейросети (Gemini, Antigravity, Claude, ChatGPT и другие сервисы) подойдёт криптокарта Solayer. Она выпускается как виртуальная карта Visa, пополняется стейблкоинами и подходит для зарубежных онлайн-оплат.</p>
+</section>
+
+<section class="card">
+<h2>1.2. Закрываем старый профиль</h2>
+<p>Пока старый профиль открыт, Google часто продолжает считать аккаунт привязанным к прежней стране и отклоняет заявку.</p>
+<ol>
+  <li>В <a href="https://payments.google.com/" target="_blank" rel="noopener noreferrer">Google Payments</a> переключитесь на старый профиль в разделе «Настройки».</li>
+  <li>Пролистайте вниз до блока «Статус платёжного профиля» (Payments profile status).</li>
+  <li>Нажмите «Закрыть платёжный профиль» (Close payments profile), укажите причину (например, смена страны) и подтвердите.</li>
+</ol>
+<p>Важно: вместе со старым профилем удалятся его история транзакций и привязанные карты. Заранее сохраните нужные чеки и убедитесь, что там нет активных подписок.</p>
+</section>
+` },
+    { id: "m2l2", title: "Обновите личные данные и Google Play", sub: "Шаги 2 и 3: адрес, телефон и страна магазина", body: `
+<section class="card">
+<h2>Шаг 2. Обновите личные данные аккаунта</h2>
+<p>Напрямую регион сервисов это не меняет, но убирает расхождения в профиле:</p>
+<ol>
+  <li>Перейдите в <a href="https://myaccount.google.com/personal-info" target="_blank" rel="noopener noreferrer">Личную информацию аккаунта Google</a>.</li>
+  <li>В блоке «Адреса» (Addresses) укажите новый домашний адрес.</li>
+  <li>В «Контактной информации» (Contact info) по возможности смените номер телефона на местный и обновите номер для восстановления в разделе «Безопасность».</li>
+</ol>
+</section>
+
+<section class="card">
+<h2>Шаг 3. Смените страну в Google Play (для Android)</h2>
+<p>Ограничение: по <a href="https://support.google.com/googleplay/answer/7431675?hl=ru" target="_blank" rel="noopener noreferrer">правилам Google Play</a> между изменениями страны должно пройти не менее 90 дней. В некоторых случаях действуют дополнительные ограничения.</p>
+<p>Чтобы добавить новую страну в Google Play, по правилам Google нужно находиться в этой стране и иметь местный способ оплаты. Перед сменой используйте баллы Google Play Points: баллы и уровень не переносятся.</p>
+<ol>
+  <li>Откройте Google Play на телефоне (с постоянного подключения новой страны).</li>
+  <li>Нажмите на иконку профиля → Настройки → Общие → Настройки аккаунта и устройства.</li>
+  <li>В разделе «Страна и профили» переключитесь на новую страну, указав способ оплаты из Шага 1.</li>
+</ol>
+<p>Обновление занимает до 48 часов.</p>
+<p>(Если вы пользуетесь только вебом и десктопом на macOS/Windows/iOS, шаг можно пропустить.)</p>
+</section>
+` },
+  ] },
+  { title: "Заявка и проверка", lessons: [
+    { id: "m3l1", title: "Подайте заявку в Google", sub: "Подготовьте аккаунт и отправьте форму", body: `
+<section class="card">
+<h2>Прогрев аккаунта на новом адресе</h2>
+<p>Не подавайте заявку сразу после смены настроек. Сначала дайте Google увидеть нормальную активность с нового адреса:</p>
+<ul>
+  <li>Откройте аккаунт в одном чистом браузере или антидетект-профиле и работайте только через него, на постоянном резидентском адресе.</li>
+  <li>Хотя бы неделю пользуйтесь разными сервисами Google с этого адреса, по возможности на языке страны: почта, поиск, YouTube, Drive.</li>
+  <li>Не прыгайте между странами и не заходите в аккаунт с других устройств.</li>
+  <li>Перед заявкой ещё раз проверьте адрес в базах фрода и чекером.</li>
+</ul>
+<p>Если адрес чистый, Google иногда меняет регион почти сразу, за 15-20 минут. Но антифрод запоминает устройства и резкие смены, поэтому один браузер и постоянный адрес важнее скорости. Если сразу не сработало, не отправляйте заявки подряд: вернитесь к прогреву и попробуйте позже.</p>
+</section>
+
+<section class="card">
+<h2>Шаг 4. Подайте заявку в Google на смену страны аккаунта</h2>
+<p>Главный шаг: если Google одобрит заявку, «Версия для страны» в Условиях использования изменится. Доступ к Antigravity, Nano Banana и Gemini зависит также от условий каждого сервиса.</p>
+<ol>
+  <li>Убедитесь, что заходите с постоянного IP новой страны (без скачков и общего VPN) и вошли в нужный аккаунт.</li>
+  <li>Откройте <a href="https://policies.google.com/country-association-form" target="_blank" rel="noopener noreferrer">форму запроса на изменение связанной с аккаунтом страны</a>.</li>
+  <li>Выберите новую страну (например, United States) и укажите фактическую причину изменения (например, переезд).</li>
+  <li>В комментарии кратко поясните запрос (желательно на английском) и отправьте форму.</li>
+</ol>
+<p>Пример комментария:</p>
+<blockquote class="example" lang="en">I have updated my payment profile and billing address to the United States. Please update the country associated with my Google Account so I can access services available in this region.</blockquote>
+<p>Срок рассмотрения: обычно от нескольких часов до 3-5 рабочих дней (иногда до 2 недель), ответ придёт на Gmail. Не отправляйте повторные заявки подряд, чтобы не получить автоматический кулдаун и отказ.</p>
+</section>
+` },
+    { id: "m3l2", title: "Проверьте результат и обновите сессии", sub: "Что проверить после ответа и почему бывают отказы", body: `
+<section class="card">
+<h2>Шаг 5. Проверьте результат и обновите сессии</h2>
+<p>После подтверждения от Google (или через пару дней):</p>
+<ol>
+  <li>Откройте <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">policies.google.com/terms</a> и убедитесь, что в «Версии для страны» указана новая страна (например, США).</li>
+  <li>Перезайдите в Google-аккаунт в браузере и приложениях.</li>
+  <li>Если сервис (например, Antigravity) всё ещё блокирует доступ из-за кэша, отзовите доступ в <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">Сторонних приложениях и сервисах</a>, выйдите из аккаунта в приложении, очистите локальный кэш, перезапустите его и войдите снова. Заодно сверьте часовой пояс и регион в настройках ОС с новой страной.</li>
+  <li>Проверьте, что подключение идёт через постоянный IP новой страны (лучше выделенный IP в ${VPN_NAME}), а не общий VPN.</li>
+</ol>
+</section>
+
+<section class="card">
+<h2>Почему заявку могут отклонить</h2>
+<ul>
+  <li>Остался старый платёжный профиль. Проверьте <a href="https://payments.google.com/" target="_blank" rel="noopener noreferrer">Google Payments</a>: активным должен быть только профиль новой страны.</li>
+  <li>Проблемы с IP. Заявка отправлена не из нужной страны, через общий или «грязный» VPN либо сразу без истории входов. Подавайте форму с локального или выделенного IP новой страны после того, как попользовались аккаунтом из неё хотя бы несколько дней.</li>
+  <li>Семейная группа. Вы всё ещё в группе с участниками из старой страны. <a href="https://myaccount.google.com/family/details" target="_blank" rel="noopener noreferrer">Выйдите из неё</a> и отправьте заявку повторно.</li>
+  <li>Аккаунт Google Workspace (корпоративная или учебная почта со своим доменом). Регион и доступ к AI там обычно контролирует администратор домена, а не личная форма.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Если доступ нужен срочно</h2>
+<p>Когда перенос затянулся или упёрся в ограничение на смену страны в Google Play, быстрее создать новый аккаунт Google с IP и номером телефона новой страны. Регион присвоится сразу, и новым аккаунтом можно пользоваться параллельно со старым, пока основной переносится.</p>
+</section>
+
+<section class="card">
+<h2>Коротко: что должно совпасть</h2>
+<ul>
+  <li>Условия использования, платёжный профиль и Google Play привязаны к новой стране.</li>
+  <li>Адрес, телефон и способ оплаты относятся к новой стране.</li>
+  <li>Подключение идёт с постоянного чистого IP новой страны (лучше выделенного IP в ${VPN_NAME}) без скачков.</li>
+  <li>После смены вы переавторизовались в нужных сервисах.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Частые вопросы</h2>
+<h3>Почему Gemini или Antigravity пишут, что сервис недоступен в моём регионе, хотя я уже в нужной стране?</h3>
+<p>Чаще всего аккаунт всё ещё привязан к старой стране в Условиях использования, платёжном профиле или Google Play. Проверьте «Версию для страны» на <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">policies.google.com/terms</a>. Вторая причина: общий VPN-адрес с плохой репутацией. Нужен постоянный чистый IP нужной страны.</p>
+<p>Сверьтесь с официальными списками: у Gemini разные списки стран для <a href="https://support.google.com/gemini/answer/13575153?hl=ru" target="_blank" rel="noopener noreferrer">веб-версии</a> и <a href="https://support.google.com/gemini/answer/14579026?hl=ru" target="_blank" rel="noopener noreferrer">мобильного приложения</a>. У <a href="https://antigravity.google/docs/faq" target="_blank" rel="noopener noreferrer">Antigravity</a> свой список стран и ограничение по возрасту — 18+.</p>
+<h3>Можно ли сменить страну аккаунта Google бесплатно?</h3>
+<p>Да, сама заявка бесплатная. Но для одобрения нужны согласованные данные одной страны: адрес, платёжный профиль и подключение.</p>
+<h3>Нужен ли VPN, если я уже нахожусь в нужной стране?</h3>
+<p>При домашнем или мобильном интернете этой страны нет. VPN нужен, если вы заходите из другой страны или хотите держать один постоянный адрес (например, выделенный IP в ${VPN_NAME}). Главное, чтобы не было скачков между странами и общих адресов.</p>
+<h3>Зачем выделенный IP, если есть обычный VPN?</h3>
+<p>Обычный VPN делят десятки и сотни пользователей: нарушения одного портят репутацию адреса для всех. Выделенный IP закреплён только за вами. Если ${VPN_NAME} предлагает резидентский адрес, он может помочь устранить одну из причин отказов в Gemini, Antigravity, Claude и ChatGPT.</p>
+</section>
+` },
+  ] },
+];
+
+const FINAL_QUIZ = [
+  {q:"Где посмотреть страну, связанную с аккаунтом Google?",a:[["В Условиях использования Google",1,"Верно: найдите строку «Версия для страны»."],["Только в настройках языка",0,"Язык интерфейса не показывает страну аккаунта."],["Только в Google Play",0,"Страна Google Play — отдельная настройка."]]},
+  {q:"Что сделать с семейной группой перед сменой страны?",a:[["Создать вторую группу",0,"Сначала выйдите из текущей группы или распустите её."],["Выйти из группы или распустить её, если вы администратор",1,"Верно: членство в семейной группе мешает смене страны."],["Поменять название группы",0,"Название группы не влияет на страну."]]},
+  {q:"Как обновить страну в Google Payments?",a:[["Сменить язык профиля",0,"Язык не меняет страну платёжного профиля."],["Отредактировать страну в старом профиле",0,"Страну существующего платёжного профиля изменить нельзя."],["Создать платёжный профиль новой страны",1,"Верно: привяжите к новому профилю местный способ оплаты."]]},
+  {q:"Что сохранить перед закрытием старого платёжного профиля?",a:[["Нужные чеки и историю транзакций",1,"Верно: после закрытия история и привязанные карты будут удалены."],["Только язык интерфейса",0,"Главное — сохранить нужные чеки и проверить подписки."],["Ничего, профиль всегда можно вернуть",0,"Сначала сохраните нужные чеки."]]},
+  {q:"Какое подключение лучше использовать для заявки?",a:[["Общий VPN, меняя адрес каждый день",0,"Частая смена адресов может вызвать дополнительную проверку."],["Постоянное подключение из новой страны",1,"Верно: страна IP должна совпадать со страной, которую вы указываете."],["Любой IP, если поменять язык браузера",0,"Язык браузера не меняет страну IP."]]},
+  {q:"В каком случае шаг с Google Play можно пропустить?",a:[["Если пользоваться только вебом и десктопом",1,"Верно: этот шаг нужен для Android и покупок в Google Play."],["Если нужно перенести покупки в Google Play",0,"Для покупок имеет значение страна магазина."],["Если заявка на смену страны уже отклонена",0,"Результат заявки сам по себе не определяет, нужен ли Google Play."]]},
+  {q:"Что делать, если Google ещё не ответил на заявку?",a:[["Отправлять повторную заявку каждый час",0,"Повторные заявки подряд могут привести к задержке или отказу."],["Создать ещё один платёжный профиль",0,"Это не ускоряет рассмотрение заявки."],["Дождаться ответа на Gmail, не отправляя заявки подряд",1,"Верно: дождитесь решения по уже отправленной заявке."]]},
+  {q:"Как проверить результат после подтверждения?",a:[["Сверить «Версию для страны» и повторно войти в нужные сервисы",1,"Верно: проверьте Условия использования Google и обновите сессии."],["Поменять только фон в браузере",0,"Внешний вид браузера ничего не говорит о регионе."],["Удалить аккаунт Google",0,"Удалять аккаунт для проверки не нужно."]]},
+];
+
+const PASS_SCORE = 6;
+const SURVEY = [
+  {q:"Насколько понятным был курс?",a:["Совсем непонятно","Скорее непонятно","Нейтрально","Понятно","Очень понятно"]},
+  {q:"Насколько вероятно, что ты применишь инструкцию на практике?",a:["Точно нет","Вряд ли","Не уверен(а)","Скорее да","Обязательно"]},
+];
+
+const KEY = "google_region_v1";
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+const ALL = MODULES.flatMap(m => m.lessons);
+const TOTAL = ALL.length + 1;
+const $ = id => document.getElementById(id);
+let currentId = null;
+function doneCount() { return ALL.filter(l => store[l.id]).length + (store.testPassed ? 1 : 0); }
+function show(id) { ["home","lesson","test","survey","cert"].forEach(v => $(v).classList.add("hidden"));
+  const el=$(id); el.classList.remove("hidden"); el.classList.remove("view"); void el.offsetWidth; el.classList.add("view"); window.scrollTo(0,0); }
+function renderHome() {
+  show("home"); const dc=doneCount();
+  $("progressBar").innerHTML=Array.from({length:TOTAL},(_,i)=>`<span class="${i<dc?"done":""}"></span>`).join("");
+  $("progressLabel").textContent=dc===TOTAL?"курс пройден — сертификат твой! ✳":"пройдено "+dc+" из "+TOTAL;
+  let html="";
+  MODULES.forEach(m=>{ html+=`<div class="module"><div class="module-title">${m.title}</div><div class="toc">`;
+    m.lessons.forEach(l=>{ html+=`<button class="lesson-item ${store[l.id]?"done":""}" data-id="${l.id}" type="button"><div class="st">✓</div><div class="li-t">${l.title}<div class="li-sub">${l.sub}</div></div></button>`; });
+    if(m===MODULES[MODULES.length-1]) html+=`<button class="lesson-item final ${store.testPassed?"done":""}" data-id="__test" type="button"><div class="st">${store.testPassed?"✓":"★"}</div><div class="li-t">Финальный тест и сертификат<div class="li-sub">${store.testPassed?"сдан — открыть сертификат":"8 вопросов · 6 верных → сертификат"}</div></div></button>`;
+    html+=`</div></div>`; });
+  $("moduleList").innerHTML=html;
+  document.querySelectorAll(".lesson-item").forEach(el=>{ el.addEventListener("click",()=>{const id=el.dataset.id; if(id==="__test"){store.testPassed?renderCert():renderTest();}else openLesson(id);}); });
+}
+function openLesson(id) { currentId=id; const idx=ALL.findIndex(l=>l.id===id), l=ALL[idx], mod=MODULES.find(m=>m.lessons.includes(l)); show("lesson");
+  $("lKicker").textContent=mod.title+" · урок "+(idx+1)+" из "+ALL.length; $("lTitle").textContent=l.title; $("lSub").textContent=l.sub; $("lBody").innerHTML=l.body;
+  renderLessonActions(); }
+function renderLessonActions(){
+  const btn=$("finishBtn"), next=$("nextBtn"), idx=ALL.findIndex(l=>l.id===currentId), last=idx===ALL.length-1;
+  if(store[currentId]){
+    btn.classList.add("done"); btn.textContent="✓ Урок пройден";
+    next.classList.remove("hidden"); next.textContent=last?(store.testPassed?"К сертификату →":"К финальному тесту →"):"Следующий урок →";
+  }else{
+    btn.classList.remove("done"); btn.textContent="Отметить урок пройденным";
+    next.classList.add("hidden");
+  }
+}
+$("finishBtn").addEventListener("click",()=>{if(!store[currentId]){store[currentId]=true;save();if(tg.HapticFeedback){try{tg.HapticFeedback.notificationOccurred("success");}catch(e){}}}renderLessonActions();});
+$("nextBtn").addEventListener("click",()=>{const idx=ALL.findIndex(l=>l.id===currentId);if(idx<ALL.length-1)openLesson(ALL[idx+1].id);else if(store.testPassed)renderCert();else renderTest();});
+function renderTest(){ show("test"); $("tScore").classList.add("hidden"); const answers={};
+  $("tQuiz").innerHTML=FINAL_QUIZ.map((q,qi)=>`<div class="q" data-qi="${qi}"><div class="qq">${qi+1}. ${q.q}</div>${q.a.map((a,ai)=>`<div class="opt" data-ai="${ai}" role="button" tabindex="0">${a[0]}</div>`).join("")}<div class="expl"></div></div>`).join("");
+  const btn=$("testBtn");btn.disabled=true;btn.textContent="Ответь на все вопросы";
+  document.querySelectorAll("#tQuiz .q").forEach(qEl=>{const qi=+qEl.dataset.qi;qEl.querySelectorAll(".opt").forEach(optEl=>{const pick=()=>{if(qi in answers)return;const ai=+optEl.dataset.ai;answers[qi]=FINAL_QUIZ[qi].a[ai][1]===1;optEl.classList.add(answers[qi]?"right":"wrong");if(!answers[qi])qEl.querySelectorAll(".opt").forEach(o=>{if(FINAL_QUIZ[qi].a[+o.dataset.ai][1])o.classList.add("right");});const ex=qEl.querySelector(".expl");ex.textContent=FINAL_QUIZ[qi].a[ai][2];ex.classList.add("show");if(Object.keys(answers).length===FINAL_QUIZ.length){const score=Object.values(answers).filter(Boolean).length,passed=score>=PASS_SCORE;$("tScore").textContent="Твой результат: "+score+" из "+FINAL_QUIZ.length;$("tScore").classList.remove("hidden");btn.disabled=false;btn.textContent=passed?"🎓 Получить сертификат":"Попробовать ещё раз";btn.onclick=()=>{if(passed){store.testPassed=true;store.testScore=score;save();renderSurvey();}else renderTest();};}};optEl.addEventListener("click",pick);optEl.addEventListener("keydown",e=>{if(e.key==="Enter")pick();});});}); }
+function renderSurvey(){ show("survey"); const answers={}; $("sQuiz").innerHTML=SURVEY.map((q,qi)=>`<div class="q" data-qi="${qi}"><div class="qq">${qi+1}. ${q.q}</div>${q.a.map((a,ai)=>`<div class="opt" data-ai="${ai}" role="button" tabindex="0">${a}</div>`).join("")}</div>`).join(""); const btn=$("surveyBtn");btn.disabled=true;btn.textContent="Ответь на оба вопроса";
+  document.querySelectorAll("#sQuiz .q").forEach(qEl=>{const qi=+qEl.dataset.qi;qEl.querySelectorAll(".opt").forEach(optEl=>{const pick=()=>{qEl.querySelectorAll(".opt").forEach(o=>o.classList.remove("right"));optEl.classList.add("right");answers[qi]=+optEl.dataset.ai;if(Object.keys(answers).length===SURVEY.length){btn.disabled=false;btn.textContent="🎓 Получить сертификат";btn.onclick=()=>{store.survey=answers;save();renderCert();};}};optEl.addEventListener("click",pick);optEl.addEventListener("keydown",e=>{if(e.key==="Enter")pick();});});}); }
+function renderCert(){show("cert");$("certName").textContent=(u&&[u.first_name,u.last_name].filter(Boolean).join(" "))||"Студент курса";const sc=store.testScore??FINAL_QUIZ.length;$("certScore").textContent="✳ верных ответов: "+sc+" из "+FINAL_QUIZ.length+" ✳";const d=new Date();$("certDate").textContent=d.toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})+" · @glgidbot";}
+$("backBtn").addEventListener("click",renderHome);$("backBtn2").addEventListener("click",renderHome);$("backBtn3").addEventListener("click",renderHome);
+renderHome();
+</script>
+</body>
+</html>
