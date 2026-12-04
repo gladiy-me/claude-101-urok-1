@@ -89,6 +89,9 @@
   .card ul { margin:0 0 10px 18px; color:var(--muted); font-size:14.5px; }
   .card li { margin-bottom:6px; }
   .card li::marker { color:var(--clay); }
+  .card .checklist { list-style:none; margin-left:0; }
+  .checklist label { display:flex; align-items:flex-start; gap:10px; padding:5px 0; cursor:pointer; }
+  .checklist input { flex:none; width:18px; height:18px; margin-top:3px; accent-color:var(--clay); }
   .card ol { margin:0 0 10px 18px; color:var(--muted); font-size:14.5px; }
   .card h3 { font:600 16px/1.35 var(--display); margin:14px 0 6px; }
   .card a { color:var(--clay); text-underline-offset:2px; overflow-wrap:anywhere; }
@@ -383,16 +386,6 @@ ${VPN_CTA}
 </section>
 
 <section class="card">
-<h2>Коротко: что должно совпасть</h2>
-<ul>
-  <li>Условия использования, платёжный профиль и Google Play привязаны к новой стране.</li>
-  <li>Адрес, телефон и способ оплаты относятся к новой стране.</li>
-  <li>Подключение стабильное, IP-адрес относится к стране аккаунта, и вы не переключаетесь между странами.</li>
-  <li>После смены вы переавторизовались в нужных сервисах.</li>
-</ul>
-</section>
-
-<section class="card">
 <h2>Частые вопросы</h2>
 <h3>Почему Gemini или Antigravity пишут, что сервис недоступен в моём регионе, хотя я уже в нужной стране?</h3>
 <p>Чаще всего аккаунт всё ещё привязан к старой стране в Условиях использования, платёжном профиле или Google Play. Проверьте «Версию для страны» на <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">policies.google.com/terms</a>. Вторая причина: общий VPN-адрес с плохой репутацией. Нужен постоянный чистый IP нужной страны.</p>
@@ -403,6 +396,16 @@ ${VPN_CTA}
 <p>При домашнем или мобильном интернете этой страны нет. Если пользуетесь ${VPN_NAME}, подойдёт любой сервер в нужной стране. Главное — не переключаться на серверы в других странах.</p>
 <h3>Почему важны и стабильность, и репутация IP?</h3>
 <p>Статический IP остаётся одним и тем же при подключении к серверу. Но если одним адресом пользуется много людей, нарушения одного пользователя могут испортить репутацию адреса для всех. При проблемах с доступом проверьте репутацию IP и убедитесь, что его страна совпадает со страной аккаунта.</p>
+</section>
+
+<section class="card">
+<h2>Коротко: что должно совпасть</h2>
+<ul class="checklist">
+  <li><label><input type="checkbox">Условия использования, платёжный профиль и Google Play привязаны к новой стране.</label></li>
+  <li><label><input type="checkbox">Адрес, телефон и способ оплаты относятся к новой стране.</label></li>
+  <li><label><input type="checkbox">Подключение стабильное, IP-адрес относится к стране аккаунта, и вы не переключаетесь между странами.</label></li>
+  <li><label><input type="checkbox">После смены вы переавторизовались в нужных сервисах.</label></li>
+</ul>
 </section>
 ` },
   ] },
