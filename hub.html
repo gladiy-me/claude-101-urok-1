@@ -396,7 +396,7 @@
     <div class="promo">
       <div class="pin">📌 Закреплено</div>
       <h2>Самые дешёвые подписки на нейросети и прохождение верификации в Claude</h2>
-      <button class="go" data-tg="https://t.me/LachugaSkamera_Bot?start=ref_829172804">Открыть</button>
+      <button class="go" data-referral-banner data-tg="https://t.me/LachugaSkamera_Bot?start=ref_829172804">Открыть</button>
     </div>
 
     <div id="resume"></div>
@@ -1019,17 +1019,31 @@ function syncToServer({ s, g, xp }) {
   } catch (e) {}
 }
 
+function trackEvent(event, course) {
+  if (!API || !tg.initData) return;
+  try {
+    fetch(API + "/events", {
+      method: "POST", keepalive: true,
+      body: JSON.stringify({ init: tg.initData, event, course }),
+    }).catch(() => {});
+  } catch (e) {}
+}
+
 document.addEventListener("click", e => {
   if (e.target.closest("#badgesToggle")) { document.getElementById("badges").classList.toggle("hidden"); return; }
   const btn = e.target.closest(".go, .go-resume");
   if (!btn) return;
   try { tg.HapticFeedback?.selectionChanged?.(); } catch (err) {}
   if (btn.dataset.tg) {
+    if (btn.hasAttribute("data-referral-banner")) trackEvent("referral_banner_click");
     try { tg.openTelegramLink(btn.dataset.tg); } catch (err) { window.open(btn.dataset.tg, "_blank"); }
     return;
   }
   const c = COURSES.find(x => x.url === btn.dataset.url);
-  if (c) { const g = loadGame(); g.last = c.key; saveGame(g); }
+  if (c) {
+    trackEvent("course_open", c.key);
+    const g = loadGame(); g.last = c.key; saveGame(g);
+  }
   window.location.href = btn.dataset.url;
 });
 </script>
