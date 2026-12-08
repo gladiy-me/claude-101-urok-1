@@ -162,7 +162,7 @@
     <button class="back" id="backBtn2" type="button">← К программе курса</button>
     <div class="eyebrow">Финал · проверка знаний</div>
     <h1>Финальный тест</h1>
-    <p class="lede">8 вопросов по всему курсу. Нужно 6 правильных ответов, затем — два коротких вопроса, и появится сертификат.</p>
+    <p class="lede">8 вопросов по смене страны Google. Нужно 6 правильных ответов, затем — два коротких вопроса, и появится сертификат.</p>
     <div class="card"><div id="tQuiz"></div>
       <div class="score hidden" id="tScore"></div>
       <button class="finish" id="testBtn" disabled>Ответь на все вопросы</button>
@@ -411,6 +411,38 @@ ${VPN_CTA}
   ] },
 ];
 
+const ANTIGRAVITY_LESSON = { id: "antigravity", title: "Antigravity: первый проект и переход с Claude Code", sub: "Где скачать, как начать и что перенесёт встроенный скилл", body: `
+<section class="card">
+<h2>1. Установите Antigravity App</h2>
+<ol>
+  <li>Откройте <a href="https://antigravity.google/download" target="_blank" rel="noopener noreferrer">официальную страницу загрузки</a> и в разделе <b>Antigravity App</b> выберите установщик для macOS, Windows или Linux. Для этого урока нужен именно App, не CLI и не расширение для редактора.</li>
+  <li>Установите приложение, откройте его и войдите в свой Google-аккаунт. При первом запуске можно выбрать интерфейс <b>Software Engineering</b>.</li>
+</ol>
+</section>
+
+<section class="card">
+<h2>2. Откройте проект и дайте агенту первую задачу</h2>
+<ol>
+  <li>На боковой панели выберите <b>New Project → Add Folder → Create</b>. Можно открыть ту же папку с проектом, в которой вы работали в Claude Code: копировать код не нужно.</li>
+  <li>Начните с задачи без изменений. Например:</li>
+</ol>
+<blockquote class="example">Прочитай README и структуру проекта. Объясни, как запустить его и проверить тесты. Пока ничего не меняй и не запускай.</blockquote>
+<p>Для первой правки попросите агента изменить один небольшой участок и предложить проверку. Прочитайте запросы на разрешение перед подтверждением, откройте <b>Review</b>, проверьте изменения и запустите тесты перед коммитом. В Git-проекте можно выбрать <b>New worktree</b>, чтобы правки делались в отдельной рабочей копии.</p>
+<p><a href="https://antigravity.google/docs/getting-started/" target="_blank" rel="noopener noreferrer">Первый проект в документации Google →</a></p>
+</section>
+
+<section class="card">
+<h2>3. Перенесите настройки из Claude Code</h2>
+<ol>
+  <li>В чате Antigravity App введите <b><code>/migrate-agent-settings</code></b>. Это встроенный скилл: ничего скачивать отдельно не нужно. Откройте папку проекта перед импортом, если хотите, чтобы скилл увидел его настройки MCP.</li>
+  <li>Проверьте список найденного. Скилл умеет перенести пользовательские скиллы, слэш-команды, субагентов, глобальные инструкции <code>CLAUDE.md</code> и настройки MCP-серверов. Подтвердите только нужное: MCP-сервер из одного проекта может стать доступен и в других.</li>
+  <li>После подтверждения настройки появятся отдельным плагином в <b>Customizations → Installed</b>. Файлы Claude Code не изменятся. Если для MCP нужно заново указать ключи или токены, введите их в настройках плагина, не в чате. Затем проверьте один перенесённый скилл на простой задаче.</li>
+</ol>
+<p><b>Что останется в Claude:</b> история чатов, разрешения команд и хуки этим скиллом не переносятся. Чтобы продолжить старую задачу, перенесите её краткое резюме: цель, что уже сделано и какой шаг следующий. Для установленных плагинов Claude Code у Google есть отдельный импорт через CLI.</p>
+<p><a href="https://antigravity.google/docs/migration/claude-code" target="_blank" rel="noopener noreferrer">Официальная инструкция по миграции →</a></p>
+</section>
+` };
+
 const FINAL_QUIZ = [
   {q:"Где посмотреть страну, связанную с аккаунтом Google?",a:[["В Условиях использования Google",1,"Верно: найдите строку «Версия для страны»."],["Только в настройках языка",0,"Язык интерфейса не показывает страну аккаунта."],["Только в Google Play",0,"Страна Google Play — отдельная настройка."]]},
   {q:"Что сделать с семейной группой перед сменой страны?",a:[["Создать вторую группу",0,"Сначала выйдите из текущей группы или распустите её."],["Выйти из группы или распустить её, если вы администратор",1,"Верно: членство в семейной группе мешает смене страны."],["Поменять название группы",0,"Название группы не влияет на страну."]]},
@@ -439,26 +471,34 @@ let currentId = null;
 function doneCount() { return ALL.filter(l => store[l.id]).length + (store.testPassed ? 1 : 0); }
 function show(id) { ["home","lesson","test","survey","cert"].forEach(v => $(v).classList.add("hidden"));
   const el=$(id); el.classList.remove("hidden"); el.classList.remove("view"); void el.offsetWidth; el.classList.add("view"); window.scrollTo(0,0); }
+function lessonItem(l) {
+  return `<button class="lesson-item ${store[l.id]?"done":""}" data-id="${l.id}" type="button"><div class="st">✓</div><div class="li-t">${l.title}<div class="li-sub">${l.sub}</div></div></button>`;
+}
 function renderHome() {
+  if (location.hash === "#antigravity") history.replaceState(null, "", location.pathname + location.search);
   show("home"); const dc=doneCount();
   $("progressBar").innerHTML=Array.from({length:TOTAL},(_,i)=>`<span class="${i<dc?"done":""}"></span>`).join("");
   $("progressLabel").textContent=dc===TOTAL?"курс пройден — сертификат твой! ✳":"пройдено "+dc+" из "+TOTAL;
   let html="";
   MODULES.forEach(m=>{ html+=`<div class="module"><div class="module-title">${m.title}</div><div class="toc">`;
-    m.lessons.forEach(l=>{ html+=`<button class="lesson-item ${store[l.id]?"done":""}" data-id="${l.id}" type="button"><div class="st">✓</div><div class="li-t">${l.title}<div class="li-sub">${l.sub}</div></div></button>`; });
+    m.lessons.forEach(l=>{ html+=lessonItem(l); });
     if(m===MODULES[MODULES.length-1]) html+=`<button class="lesson-item final ${store.testPassed?"done":""}" data-id="__test" type="button"><div class="st">${store.testPassed?"✓":"★"}</div><div class="li-t">Финальный тест и сертификат<div class="li-sub">${store.testPassed?"сдан — открыть сертификат":"8 вопросов · 6 верных → сертификат"}</div></div></button>`;
     html+=`</div></div>`; });
-  $("moduleList").innerHTML=html;
+  $("moduleList").innerHTML=html+`<div class="module"><div class="module-title">Дополнительный урок</div><div class="toc">${lessonItem(ANTIGRAVITY_LESSON)}</div></div>`;
   document.querySelectorAll(".lesson-item").forEach(el=>{ el.addEventListener("click",()=>{const id=el.dataset.id; if(id==="__test"){store.testPassed?renderCert():renderTest();}else openLesson(id);}); });
 }
-function openLesson(id) { currentId=id; const idx=ALL.findIndex(l=>l.id===id), l=ALL[idx], mod=MODULES.find(m=>m.lessons.includes(l)); show("lesson");
-  $("lKicker").textContent=mod.title+" · урок "+(idx+1)+" из "+ALL.length; $("lTitle").textContent=l.title; $("lSub").textContent=l.sub; $("lBody").innerHTML=l.body;
+function openLesson(id) { currentId=id; const idx=ALL.findIndex(l=>l.id===id), bonus=id===ANTIGRAVITY_LESSON.id;
+  const l=bonus?ANTIGRAVITY_LESSON:ALL[idx];
+  if (bonus) history.replaceState(null, "", "#antigravity");
+  show("lesson");
+  $("lKicker").textContent=bonus?"Дополнительный урок":MODULES.find(m=>m.lessons.includes(l)).title+" · урок "+(idx+1)+" из "+ALL.length;
+  $("lTitle").textContent=l.title; $("lSub").textContent=l.sub; $("lBody").innerHTML=l.body;
   renderLessonActions(); }
 function renderLessonActions(){
   const btn=$("finishBtn"), next=$("nextBtn"), idx=ALL.findIndex(l=>l.id===currentId), last=idx===ALL.length-1;
   if(store[currentId]){
     btn.classList.add("done"); btn.textContent="✓ Урок пройден";
-    next.classList.remove("hidden"); next.textContent=last?(store.testPassed?"К сертификату →":"К финальному тесту →"):"Следующий урок →";
+    next.classList.toggle("hidden", idx===-1); next.textContent=last?(store.testPassed?"К сертификату →":"К финальному тесту →"):"Следующий урок →";
   }else{
     btn.classList.remove("done"); btn.textContent="Отметить урок пройденным";
     next.classList.add("hidden");
@@ -474,7 +514,8 @@ function renderSurvey(){ show("survey"); const answers={}; $("sQuiz").innerHTML=
   document.querySelectorAll("#sQuiz .q").forEach(qEl=>{const qi=+qEl.dataset.qi;qEl.querySelectorAll(".opt").forEach(optEl=>{const pick=()=>{qEl.querySelectorAll(".opt").forEach(o=>o.classList.remove("right"));optEl.classList.add("right");answers[qi]=+optEl.dataset.ai;if(Object.keys(answers).length===SURVEY.length){btn.disabled=false;btn.textContent="🎓 Получить сертификат";btn.onclick=()=>{store.survey=answers;save();renderCert();};}};optEl.addEventListener("click",pick);optEl.addEventListener("keydown",e=>{if(e.key==="Enter")pick();});});}); }
 function renderCert(){show("cert");$("certName").textContent=(u&&[u.first_name,u.last_name].filter(Boolean).join(" "))||"Студент курса";const sc=store.testScore??FINAL_QUIZ.length;$("certScore").textContent="✳ верных ответов: "+sc+" из "+FINAL_QUIZ.length+" ✳";const d=new Date();$("certDate").textContent=d.toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})+" · @glgidbot";}
 $("backBtn").addEventListener("click",renderHome);$("backBtn2").addEventListener("click",renderHome);$("backBtn3").addEventListener("click",renderHome);
-renderHome();
+if (location.hash === "#antigravity") openLesson(ANTIGRAVITY_LESSON.id);
+else renderHome();
 </script>
 </body>
 </html>
